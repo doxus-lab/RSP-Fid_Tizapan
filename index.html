@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte Técnico de Operación - Comparativa Fiduciaria Tizapán | DOXUS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --doxus-blue: #262a36;
+            --doxus-yellow: #Ffbc06;
+            --doxus-yellow-hover: #e5a800;
+            --bg-light-gray: #f8f9fa;
+            --bg-white: #ffffff;
+            --border-color: #e9ecef;
+            --text-slate: #5a6275;
+            --text-charcoal: #1e212b;
+            --radius-card: 1.5rem;
+            --radius-sub: 1rem;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-light-gray);
+            color: var(--text-charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+            overflow-x: clip;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            background-color: var(--bg-light-gray);
+            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        /* PANTALLA DE ACCESO (LOCK SCREEN) */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background-color: rgba(38, 42, 54, 0.96);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .lock-logo-card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #262a36;
+            border-radius: 1rem;
+            padding: 1.1rem 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        #lock-screen.unlocked {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .lock-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 440px;
+            padding: 2.75rem 2.25rem;
+            text-align: center;
+        }
+
+        .logo-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rounded {
+            border-radius: 0.5rem;
+        }
+
+        .logo-fallback {
+            background-color: var(--doxus-yellow);
+            color: #000000;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .lock-logo-fallback {
+            width: 56px;
+            height: 56px;
+            font-size: 1.75rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .lock-title {
+            color: var(--doxus-blue);
+            font-weight: 900;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .lock-subtitle {
+            color: var(--text-slate);
+            font-size: 0.9rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .lock-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-charcoal);
+            text-align: center;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .lock-input:focus {
+            border-color: var(--doxus-yellow);
+            box-shadow: 0 0 0 3px rgba(255, 188, 6, 0.2);
+        }
+
+        .lock-btn {
+            width: 100%;
+            padding: 0.95rem 1.25rem;
+            background-color: var(--doxus-yellow);
+            color: var(--doxus-blue);
+            border: none;
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lock-btn:hover {
+            background-color: var(--doxus-yellow-hover);
+            transform: translateY(-1px);
+        }
+
+        .lock-error {
+            color: #dc2626;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 0.75rem;
+            min-height: 1.2rem;
+        }
+
+        /* BARRA DE NAVEGACIÓN SUPERIOR */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--doxus-blue);
+            border-bottom: 3px solid var(--doxus-yellow);
+            padding: 0.85rem 1.5rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav-logo-img {
+            height: 36px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-logo-fallback {
+            width: 36px;
+            height: 36px;
+            font-size: 1.2rem;
+        }
+
+        .footer-logos-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .partner-logo-footer {
+            height: 40px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .partner-badge-fallback {
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 0.4rem;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            transition: var(--transition);
+            padding: 0.35rem 0.5rem;
+            border-radius: 0.4rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--doxus-yellow);
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+
+        /* HERO HEADER */
+        .hero-header {
+            background-color: var(--doxus-blue);
+            color: var(--bg-white);
+            padding: 4rem 1.5rem 4.5rem;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--doxus-yellow);
+            background-color: rgba(255, 188, 6, 0.1);
+            color: var(--doxus-yellow);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--doxus-yellow);
+        }
+
+        .hero-title {
+            font-weight: 900;
+            font-size: clamp(1.85rem, 4vw, 2.85rem);
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            color: var(--bg-white);
+            margin-bottom: 1.25rem;
+            max-width: 920px;
+        }
+
+        .hero-desc {
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 1.05rem;
+            max-width: 840px;
+            margin-bottom: 2.25rem;
+            font-weight: 400;
+        }
+
+        .hero-meta-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .meta-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--doxus-yellow);
+            font-weight: 700;
+        }
+
+        .meta-value {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--bg-white);
+        }
+
+        /* CONTENEDOR PRINCIPAL Y TARJETAS DE PRESENTACIÓN */
+        .main-content {
+            max-width: 1200px;
+            margin: -2rem auto 4rem;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card-presentation {
+            background-color: var(--bg-white);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+            padding: 2.25rem;
+            position: relative;
+            scroll-margin-top: 5.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .title-accent-bar {
+            width: 6px;
+            height: 28px;
+            background-color: var(--doxus-yellow);
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--doxus-blue);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .section-tag {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--doxus-blue);
+            opacity: 0.4;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .section-intro {
+            color: var(--text-slate);
+            font-size: 0.95rem;
+            margin-bottom: 1.75rem;
+        }
+
+        /* APARTADO 01: HOJA DE RUTA */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 1.25rem;
+        }
+
+        .roadmap-step {
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sub);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .roadmap-step:hover {
+            border-color: var(--doxus-yellow);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: var(--doxus-blue);
+            color: var(--doxus-yellow);
+            font-weight: 900;
+            font-size: 0.9rem;
+            border-radius: 0.6rem;
+        }
+
+        .step-title {
+            font-weight: 800;
+            font-size: 1.02rem;
+            color: var(--doxus-blue);
+        }
+
+        .step-desc {
+            font-size: 0.88rem;
+            color: var(--text-charcoal);
+        }
+
+        /* APARTADO 02: ACORDEONES Y DESGLOSE MODULAR */
+        .accordion-controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1.25rem;
+        }
+
+        .btn-toggle-all {
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            color: var(--doxus-blue);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.55rem 1rem;
+            border-radius: 0.6rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-toggle-all:hover {
+            border-color: var(--doxus-blue);
+            background-color: var(--bg-white);
+        }
+
+        .accordion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sub);
+            overflow: hidden;
+            background-color: var(--bg-white);
+        }
+
+        .accordion-header {
+            width: 100%;
+            background-color: var(--bg-light-gray);
+            border: none;
+            padding: 1.15rem 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background-color: #f1f3f5;
+        }
+
+        .accordion-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .badge-id {
+            background-color: var(--doxus-blue);
+            color: var(--doxus-yellow);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.25rem 0.65rem;
+            border-radius: 0.4rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .accordion-title {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--doxus-blue);
+        }
+
+        .accordion-chevron {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-slate);
+            transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .accordion-item.open .accordion-chevron {
+            transform: rotate(180deg);
+            background-color: var(--doxus-yellow);
+            color: var(--doxus-blue);
+            border-color: var(--doxus-yellow);
+        }
+
+        .accordion-body {
+            display: none;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .accordion-item.open .accordion-body {
+            display: block;
+        }
+
+        .subcards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+            gap: 1rem;
+        }
+
+        .subcard {
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 0.85rem;
+            padding: 1.2rem;
+        }
+
+        .subcard-full {
+            grid-column: 1 / -1;
+            border-left: 4px solid var(--doxus-yellow);
+        }
+
+        .subcard-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-slate);
+            margin-bottom: 0.45rem;
+        }
+
+        .subcard-value {
+            font-size: 0.93rem;
+            color: var(--text-charcoal);
+        }
+
+        .subcard-value strong {
+            color: var(--doxus-blue);
+        }
+
+        .subcard-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            font-size: 0.9rem;
+        }
+
+        .subcard-list li {
+            position: relative;
+            padding-left: 1.1rem;
+        }
+
+        .subcard-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.55rem;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--doxus-yellow);
+        }
+
+        /* APARTADO 03: ESQUEMA FINANCIERO Y TABLA MATRICIAL */
+        .financial-banner {
+            background-color: var(--doxus-yellow);
+            color: var(--doxus-blue);
+            border-radius: var(--radius-sub);
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .fin-metric {
+            background-color: rgba(255, 255, 255, 0.35);
+            padding: 1.1rem 1.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(38, 42, 54, 0.12);
+        }
+
+        .fin-metric-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            opacity: 0.85;
+            margin-bottom: 0.3rem;
+        }
+
+        .fin-metric-amount {
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .fin-metric-sub {
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 0.25rem;
+            opacity: 0.9;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sub);
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            min-width: 720px;
+        }
+
+        .matrix-table thead th {
+            background-color: var(--bg-light-gray);
+            color: var(--doxus-blue);
+            font-weight: 800;
+            text-align: left;
+            padding: 1rem 1.1rem;
+            border-bottom: 2px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+        }
+
+        .matrix-table thead th:last-child {
+            border-right: none;
+        }
+
+        .matrix-table tbody td {
+            padding: 0.95rem 1.1rem;
+            border-bottom: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        .matrix-table tbody td:last-child {
+            border-right: none;
+        }
+
+        .matrix-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .matrix-table .sticky-col {
+            position: sticky;
+            left: 0;
+            background-color: var(--bg-white);
+            font-weight: 700;
+            color: var(--doxus-blue);
+            z-index: 2;
+            box-shadow: 2px 0 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .matrix-table thead .sticky-col {
+            background-color: var(--bg-light-gray);
+            z-index: 3;
+        }
+
+        .row-highlight td {
+            background-color: rgba(255, 188, 6, 0.14);
+            font-weight: 800;
+            color: var(--doxus-blue);
+        }
+
+        .row-highlight .sticky-col {
+            background-color: #fff6db;
+        }
+
+        .cell-best {
+            color: #15803d;
+            font-weight: 700;
+        }
+
+        .cell-warn {
+            color: #b45309;
+            font-weight: 600;
+        }
+
+        .table-footnote {
+            margin-top: 0.85rem;
+            font-size: 0.8rem;
+            color: var(--text-slate);
+        }
+
+        /* APARTADO 04: DIAGNÓSTICO, TIEMPOS Y ANÁLISIS RADIAL */
+        .diag-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 7px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background-color: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -1.75rem;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--doxus-yellow);
+            border: 3px solid var(--doxus-blue);
+        }
+
+        .timeline-date {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-slate);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-title {
+            font-weight: 800;
+            font-size: 0.98rem;
+            color: var(--doxus-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.87rem;
+            color: var(--text-charcoal);
+        }
+
+        .critical-note {
+            margin-top: 1.75rem;
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--doxus-yellow);
+            border-radius: 0.85rem;
+            padding: 1.25rem;
+        }
+
+        .critical-note-title {
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--doxus-blue);
+            margin-bottom: 0.45rem;
+        }
+
+        .critical-note-text {
+            font-size: 0.88rem;
+            color: var(--text-charcoal);
+        }
+
+        .radar-box {
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sub);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .radar-title {
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--doxus-blue);
+            margin-bottom: 0.35rem;
+        }
+
+        .radar-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-slate);
+            margin-bottom: 1rem;
+        }
+
+        .radar-legend {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: var(--doxus-blue);
+        }
+
+        .legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .radar-svg-wrap {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .radar-svg-wrap svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Diagramas radiales por cotización */
+        .chart-mob {
+            display: none;
+        }
+
+        .rubro-list {
+            list-style: none;
+            text-align: left;
+            margin: 0.75rem 0 0;
+            padding: 0 0.75rem 0.5rem;
+        }
+
+        .rubro-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.55rem 0;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-slate);
+        }
+
+        .rubro-list li strong {
+            margin-left: auto;
+            color: var(--doxus-blue);
+            text-align: right;
+        }
+
+        .rubro-n {
+            flex: 0 0 auto;
+            width: 1.4rem;
+            height: 1.4rem;
+            border-radius: 50%;
+            background-color: var(--doxus-blue);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rubro-list-merge {
+            padding: 0;
+        }
+
+        .rubro-list-merge li {
+            display: block;
+        }
+
+        .rubro-head {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 800;
+            color: var(--doxus-blue);
+            margin-bottom: 0.4rem;
+        }
+
+        .rubro-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.9rem;
+            padding-left: 2rem;
+        }
+
+        .rubro-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.85rem;
+            color: var(--c);
+            font-weight: 600;
+        }
+
+        .rubro-chip i {
+            width: 0.6rem;
+            height: 0.6rem;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        @media (max-width: 640px) {
+            .chart-desk {
+                display: none;
+            }
+            .chart-mob {
+                display: block;
+            }
+            .radar-box {
+                padding: 1.1rem;
+            }
+            .radar-svg-wrap.chart-mob {
+                max-width: 340px;
+            }
+        }
+        .radar-note {
+            font-size: 0.75rem;
+            color: var(--text-slate);
+            margin-top: 0.5rem;
+        }
+
+        .trait-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: 1.25rem;
+            margin-top: 1.75rem;
+        }
+
+        .trait-card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 1.25rem;
+            overflow: hidden;
+        }
+
+        .trait-card-head {
+            padding: 1.1rem 1.25rem 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .trait-card-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--doxus-blue);
+        }
+
+        .trait-card-score {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-slate);
+        }
+
+        .trait-card-sub {
+            font-size: 0.8rem;
+            color: var(--text-slate);
+            margin-top: 0.2rem;
+        }
+
+        .trait-card-body {
+            padding: 0.75rem 0.25rem 0.5rem;
+        }
+
+        .trait-card-body svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ESTRUCTURA POR FICHAS */
+        .quote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 1.25rem;
+        }
+
+        .quote-tile {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            padding: 1.25rem 1.35rem;
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-top: 5px solid var(--bank);
+            border-radius: var(--radius-sub);
+            text-decoration: none;
+            color: var(--text-charcoal);
+            transition: var(--transition);
+        }
+
+        .quote-tile:hover {
+            border-color: var(--doxus-yellow);
+            transform: translateY(-2px);
+        }
+
+        .quote-date {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-slate);
+        }
+
+        .quote-name {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--doxus-blue);
+            line-height: 1.2;
+        }
+
+        .quote-full {
+            font-size: 0.85rem;
+            color: var(--text-slate);
+            margin-bottom: 0.5rem;
+        }
+
+        .quote-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.88rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 0.45rem;
+        }
+
+        .quote-row strong {
+            color: var(--doxus-blue);
+            text-align: right;
+        }
+
+        .quote-link {
+            margin-top: 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--doxus-blue);
+        }
+
+        .ficha {
+            border-top: 6px solid var(--bank);
+        }
+
+        .ficha-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+            gap: 2rem;
+            align-items: start;
+            margin-bottom: 2rem;
+        }
+
+        .ficha-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--doxus-blue);
+            line-height: 1.3;
+            margin: 0.85rem 0 0.6rem;
+        }
+
+        .ficha-intro {
+            font-size: 0.95rem;
+            color: var(--text-slate);
+            margin-bottom: 1.25rem;
+        }
+
+        .ficha-facts {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sub);
+            overflow: hidden;
+        }
+
+        .ficha-fact {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .ficha-fact + .ficha-fact {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .ficha-fact-label {
+            color: var(--text-slate);
+        }
+
+        .ficha-fact-value {
+            font-weight: 800;
+            color: var(--doxus-blue);
+            text-align: right;
+        }
+
+        .ficha-fact:last-child {
+            background-color: var(--bg-light-gray);
+        }
+
+        .ficha-radar {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 1.25rem;
+            padding: 1.25rem 1rem 0.75rem;
+            text-align: center;
+        }
+
+        .ficha-radar svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .ficha-radar-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--doxus-blue);
+        }
+
+        .ficha-radar-sub {
+            font-size: 0.78rem;
+            color: var(--text-slate);
+            margin: 0.25rem 0 0.5rem;
+        }
+
+        .ficha-detail-label,
+        .sub-heading {
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--doxus-blue);
+            margin-bottom: 1rem;
+        }
+
+        .sub-heading {
+            margin-top: 2.25rem;
+        }
+
+        .verdict {
+            background-color: var(--doxus-blue);
+            color: #ffffff;
+            border-radius: var(--radius-sub);
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            border-left: 6px solid var(--doxus-yellow);
+        }
+
+        .verdict-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--doxus-yellow);
+        }
+
+        .verdict-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin: 0.35rem 0 0.6rem;
+        }
+
+        .verdict-text {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .verdict-text strong {
+            color: #ffffff;
+        }
+
+        .verdict-caveat {
+            margin-top: 1.25rem;
+        }
+
+        .ficha .subcards-grid {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+        }
+
+        @media (max-width: 1100px) {
+            .nav-container {
+                gap: 0.75rem;
+            }
+            .nav-links {
+                flex: 1 1 auto;
+                min-width: 0;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                justify-content: flex-start;
+            }
+            .nav-links::-webkit-scrollbar {
+                display: none;
+            }
+            .nav-links a {
+                white-space: nowrap;
+                flex: 0 0 auto;
+            }
+        }
+
+        section[id] {
+            scroll-margin-top: 90px;
+        }
+
+        /* APARTADO 05: INVENTARIO DE DOCUMENTOS */
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            min-width: 680px;
+        }
+
+        .doc-table thead th {
+            background-color: var(--bg-light-gray);
+            color: var(--doxus-blue);
+            font-weight: 800;
+            text-align: left;
+            padding: 0.95rem 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .doc-table tbody td {
+            padding: 0.95rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        .doc-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .doc-id {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            background-color: var(--doxus-blue);
+            color: var(--doxus-yellow);
+            padding: 0.2rem 0.55rem;
+            border-radius: 0.35rem;
+            white-space: nowrap;
+        }
+
+        .status-pill {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            background-color: rgba(255, 188, 6, 0.2);
+            color: var(--doxus-blue);
+            white-space: nowrap;
+        }
+
+        /* PIE DE PÁGINA INSTITUCIONAL */
+        .site-footer {
+            background-color: var(--doxus-blue);
+            color: var(--bg-white);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo-img {
+            height: 44px;
+            width: auto;
+            display: block;
+        }
+
+        .footer-logo-fallback {
+            width: 44px;
+            height: 44px;
+            font-size: 1.45rem;
+        }
+
+        .footer-texts {
+            max-width: 720px;
+            text-align: right;
+            margin-left: auto;
+        }
+
+        .footer-signature {
+            font-weight: 800;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--doxus-yellow);
+            margin-bottom: 0.45rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.85rem;
+        }
+
+        .footer-disclaimer {
+            font-size: 0.72rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 768px) {
+            .card-presentation {
+                padding: 1.5rem;
+            }
+            .footer-texts {
+                text-align: left;
+                margin-left: 0;
+            }
+            .nav-container {
+                gap: 0.75rem;
+            }
+            .nav-links {
+                gap: 0.65rem;
+                flex: 1 1 auto;
+                min-width: 0;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                justify-content: flex-start;
+            }
+            .nav-links::-webkit-scrollbar {
+                display: none;
+            }
+            .nav-links a {
+                white-space: nowrap;
+                flex: 0 0 auto;
+            }
+            .nav-links a {
+                font-size: 0.72rem;
+                padding: 0.25rem 0.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE ACCESO (LOCK SCREEN) -->
+    <div id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+        <div class="lock-card">
+            <div class="logo-wrapper lock-logo-card">
+                <img src="logo.png" alt="DOXUS" style="height:56px; width:auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="rounded logo-fallback lock-logo-fallback" style="display:none;">D</div>
+            </div>
+            <h1 id="lock-title" class="lock-title">REPORTE TÉCNICO DE OPERACIÓN</h1>
+            <p class="lock-subtitle">Ingrese la clave proporcionada para visualizar el documento técnico.</p>
+            <form id="lock-form" class="lock-input-group" autocomplete="off">
+                <input type="password" id="lock-password" class="lock-input" placeholder="CLAVE DE ACCESO" aria-label="Clave de acceso" required>
+                <button type="submit" class="lock-btn">Acceder al Reporte</button>
+            </form>
+            <div id="lock-error" class="lock-error" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+    <header class="sticky-nav">
+        <div class="nav-container">
+            <a href="#" class="logo-wrapper" aria-label="Inicio DOXUS">
+                <img src="logo.png" alt="DOXUS" class="nav-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="rounded logo-fallback nav-logo-fallback" style="display:none;">D</div>
+            </a>
+            <nav class="nav-links" aria-label="Navegación de apartados">
+                <a href="#apartado-01">01. Cotizaciones</a>
+                <a href="#ficha-bim">02. BIM</a>
+                <a href="#ficha-banregio">03. Banregio</a>
+                <a href="#ficha-actinver">04. Actinver</a>
+                <a href="#apartado-05">05. Comparativa</a>
+                <a href="#apartado-06">06. Conclusiones</a>
+                <a href="#apartado-07">07. Documentos</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO HEADER -->
+    <section class="hero-header">
+        <div class="hero-container">
+            <div class="hero-pill">
+                <span class="hero-pill-dot"></span>
+                <span>EVALUACIÓN FIDUCIARIA · PROYECTO INMOBILIARIO TIZAPÁN</span>
+            </div>
+            <h1 class="hero-title">Comparativa Técnica de Propuestas Fiduciarias: Fideicomiso de Desarrollo Inmobiliario A+B</h1>
+            <p class="hero-desc">
+                Análisis técnico, operativo y financiero de las propuestas emitidas por Banco Inmobiliario Mexicano (BIM), Banregio y Banco Actinver para la constitución y administración del patrimonio autónomo sobre un predio rústico de 7 hectáreas en Tizapán El Alto, Jalisco (76 lotes habitacionales y 2 macrolotes comerciales).
+            </p>
+            <div class="hero-meta-strip">
+                <div class="meta-item">
+                    <span class="meta-label">Fecha de Emisión</span>
+                    <span class="meta-value">26 de Noviembre de 2026</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Referencia Operativa</span>
+                    <span class="meta-value">GDL200 · Tizapán El Alto A+B (7 Has.)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Emisor</span>
+                    <span class="meta-value">DOXUS</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Estatus</span>
+                    <span class="meta-value">Cotizaciones Vigentes · En Evaluación</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- APARTADO 01: COTIZACIONES RECIBIDAS -->
+        <section id="apartado-01" class="card-presentation">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Cotizaciones Recibidas</h2>
+                </div>
+                <span class="section-tag">APARTADO 01</span>
+            </div>
+            <p class="section-intro">
+                Se recibieron tres propuestas para la constitución y administración del fideicomiso. Cada una se analiza en su propia ficha; al final se comparan lado a lado y se presentan las conclusiones.
+            </p>
+            <div class="quote-grid">
+                <a class="quote-tile" href="#ficha-bim" style="--bank:#Ffbc06">
+                    <span class="quote-date">20 de noviembre de 2026</span>
+                    <span class="quote-name">BIM</span>
+                    <span class="quote-full">Banco Inmobiliario Mexicano</span>
+                    <span class="quote-row"><span>Vigencia</span><strong>30 días naturales</strong></span>
+                    <span class="quote-row"><span>Costo a 3 años</span><strong>$667.5 MIL</strong></span>
+                    <span class="quote-link">Ver ficha →</span>
+                </a>
+                <a class="quote-tile" href="#ficha-banregio" style="--bank:#0f9d8f">
+                    <span class="quote-date">23 de noviembre de 2026</span>
+                    <span class="quote-name">Banregio</span>
+                    <span class="quote-full">Banregio Grupo Financiero</span>
+                    <span class="quote-row"><span>Vigencia</span><strong>No especificada</strong></span>
+                    <span class="quote-row"><span>Costo a 3 años</span><strong>$885 MIL</strong></span>
+                    <span class="quote-link">Ver ficha →</span>
+                </a>
+                <a class="quote-tile" href="#ficha-actinver" style="--bank:#262a36">
+                    <span class="quote-date">24 de noviembre de 2026 (recepción)</span>
+                    <span class="quote-name">Actinver</span>
+                    <span class="quote-full">Banco Actinver</span>
+                    <span class="quote-row"><span>Vigencia</span><strong>60 días calendario</strong></span>
+                    <span class="quote-row"><span>Costo a 3 años</span><strong>$760 MIL</strong></span>
+                    <span class="quote-link">Ver ficha →</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- FICHA 02: BIM -->
+        <section id="ficha-bim" class="card-presentation ficha" style="--bank:#Ffbc06">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Ficha de Cotización · BIM</h2>
+                </div>
+                <span class="section-tag">APARTADO 02</span>
+            </div>
+            <div class="ficha-top">
+                <div class="ficha-summary">
+                    <span class="badge-id">Opción 01 · Menor costo</span>
+                    <h3 class="ficha-name">Banco Inmobiliario Mexicano, S.A. (BIM)</h3>
+                    <p class="ficha-intro">Propuesta para Fideicomiso Irrevocable de Administración Inmobiliaria e Inversión con Derecho a Reversión. Es la cotización con el menor costo proyectado y el alcance operativo más explícito.</p>
+                    <div class="ficha-facts">
+<div class="ficha-fact"><span class="ficha-fact-label">Fecha de cotización</span><span class="ficha-fact-value">20 de noviembre de 2026</span></div>
+<div class="ficha-fact"><span class="ficha-fact-label">Vigencia</span><span class="ficha-fact-value">30 días naturales · vence 20 dic 2026</span></div>
+<div class="ficha-fact"><span class="ficha-fact-label">Desembolso inicial (año 1)</span><span class="ficha-fact-value">$185 MIL + IVA</span></div>
+<div class="ficha-fact"><span class="ficha-fact-label">Costo proyectado a 3 años</span><span class="ficha-fact-value">$667.5 MIL + IVA</span></div>
+                    </div>
+                </div>
+                <div class="ficha-radar">
+                    <div class="ficha-radar-title"><span class="legend-swatch" style="background-color:#Ffbc06;border:1px solid #262a36;"></span>Perfil de costos de la cotización</div>
+                    <div class="ficha-radar-sub">Montos en MXN antes de IVA (1,000 = 1 MIL) · el borde de cada rubro es la cotización más cara; entre más cerca del centro, más barata</div>
+                    <div class="chart-desk">
+<svg viewBox="0 0 540 400" role="img" aria-label="Diagrama radial de Banco Inmobiliario Mexicano">
+<polygon points="270.0,88.0 376.5,165.4 335.8,290.6 204.2,290.6 163.5,165.4" fill="#ffffff" stroke="#e2e6ea" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="270.0,172.0 296.6,191.3 286.5,222.7 253.5,222.7 243.4,191.3" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,144.0 323.3,182.7 302.9,245.3 237.1,245.3 216.7,182.7" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,116.0 349.9,174.0 319.4,268.0 220.6,268.0 190.1,174.0" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270,200 270.0,128.0 338.5,177.7" fill="rgb(255,188,6)" fill-opacity="0.58"/>
+<polygon points="270,200 363.2,169.7 327.6,279.3" fill="rgb(255,188,6)" fill-opacity="0.85"/>
+<polygon points="270,200 302.9,245.3 237.1,245.3" fill="rgb(255,188,6)" fill-opacity="0.42"/>
+<polygon points="270,200 245.3,234.0 230.1,187.0" fill="rgb(255,188,6)" fill-opacity="0.30"/>
+<polygon points="270,200 189.7,173.9 270.0,115.6" fill="rgb(255,188,6)" fill-opacity="0.71"/>
+<polygon points="270.0,172.0 296.6,191.3 286.5,222.7 253.5,222.7 243.4,191.3" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,144.0 323.3,182.7 302.9,245.3 237.1,245.3 216.7,182.7" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,116.0 349.9,174.0 319.4,268.0 220.6,268.0 190.1,174.0" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<line x1="270" y1="200" x2="270.0" y2="88.0" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="376.5" y2="165.4" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="335.8" y2="290.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="204.2" y2="290.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="163.5" y2="165.4" stroke="#ffffff" stroke-width="2"/>
+<g font-family="Inter, sans-serif">
+<text x="348.8" y="79.6" text-anchor="start" font-size="17" fill="#5a6275">Aceptación</text>
+<text x="348.8" y="101.6" text-anchor="start" font-size="19" font-weight="800" fill="#262a36">$45 MIL</text>
+<text x="397.4" y="241.4" text-anchor="start" font-size="17" fill="#5a6275">Admin. Anual</text>
+<text x="397.4" y="263.4" text-anchor="start" font-size="19" font-weight="800" fill="#262a36">$140 MIL</text>
+<text x="270.0" y="334.0" text-anchor="middle" font-size="17" fill="#5a6275">Transmisión x Unidad</text>
+<text x="270.0" y="356.0" text-anchor="middle" font-size="19" font-weight="800" fill="#262a36">$2.5 MIL c/u</text>
+<text x="142.6" y="241.4" text-anchor="end" font-size="17" fill="#5a6275">Modificaciones</text>
+<text x="142.6" y="263.4" text-anchor="end" font-size="19" font-weight="800" fill="#262a36">$7.5 MIL</text>
+<text x="191.2" y="79.6" text-anchor="end" font-size="17" fill="#5a6275">Costo Total 3 Años</text>
+<text x="191.2" y="101.6" text-anchor="end" font-size="19" font-weight="800" fill="#262a36">$667.5 MIL</text>
+</g></svg>
+                    </div>
+                    <div class="chart-mob">
+<svg viewBox="0 0 300 290" role="img" aria-label="Diagrama radial de Banco Inmobiliario Mexicano">
+<polygon points="150.0,28.0 256.5,105.4 215.8,230.6 84.2,230.6 43.5,105.4" fill="#ffffff" stroke="#e2e6ea" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150,140 150.0,68.0 218.5,117.7" fill="rgb(255,188,6)" fill-opacity="0.58"/>
+<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(255,188,6)" fill-opacity="0.85"/>
+<polygon points="150,140 182.9,185.3 117.1,185.3" fill="rgb(255,188,6)" fill-opacity="0.42"/>
+<polygon points="150,140 125.3,174.0 110.1,127.0" fill="rgb(255,188,6)" fill-opacity="0.30"/>
+<polygon points="150,140 69.7,113.9 150.0,55.6" fill="rgb(255,188,6)" fill-opacity="0.71"/>
+<polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<line x1="150" y1="140" x2="150.0" y2="28.0" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="256.5" y2="105.4" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="215.8" y2="230.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="84.2" y2="230.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="43.5" y2="105.4" stroke="#ffffff" stroke-width="2"/>
+<circle cx="225.8" cy="35.6" r="11" fill="#262a36"/>
+<text x="225.8" y="40.4" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">1</text>
+<circle cx="272.7" cy="179.9" r="11" fill="#262a36"/>
+<text x="272.7" y="184.7" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">2</text>
+<circle cx="150.0" cy="269.0" r="11" fill="#262a36"/>
+<text x="150.0" y="273.8" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">3</text>
+<circle cx="27.3" cy="179.9" r="11" fill="#262a36"/>
+<text x="27.3" y="184.7" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">4</text>
+<circle cx="74.2" cy="35.6" r="11" fill="#262a36"/>
+<text x="74.2" y="40.4" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">5</text>
+</svg>
+                    </div>
+<ol class="rubro-list chart-mob">
+<li><span class="rubro-n">1</span><span class="rubro-name">Aceptación</span><strong>$45 MIL</strong></li>
+<li><span class="rubro-n">2</span><span class="rubro-name">Admin. Anual</span><strong>$140 MIL</strong></li>
+<li><span class="rubro-n">3</span><span class="rubro-name">Transmisión x Unidad</span><strong>$2.5 MIL c/u</strong></li>
+<li><span class="rubro-n">4</span><span class="rubro-name">Modificaciones</span><strong>$7.5 MIL</strong></li>
+<li><span class="rubro-n">5</span><span class="rubro-name">Costo Total 3 Años</span><strong>$667.5 MIL</strong></li>
+</ol>
+                </div>
+            </div>
+            <div class="ficha-detail-label">Detalle de la propuesta</div>
+            <div class="subcards-grid">
+                            <div class="subcard subcard-full">
+                                <div class="subcard-label">Asignación Principal y Alcance Operativo</div>
+                                <div class="subcard-value">
+                                    <strong>Fideicomiso Irrevocable de Administración Inmobiliaria e Inversión con Derecho a Reversión.</strong> Contempla explícitamente la aportación del predio rústico de 7 Has. (valor de proyecto estimado en $350 MDP) por Fideicomitente A (Persona Física), desarrollo de 76 lotes habitacionales y 2 macrolotes comerciales por Fideicomitente B (Persona Moral), facultad de otorgar garantías hipotecarias/fiduciarias para créditos puente y extinción parcial/total a terceros.
+                                </div>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Estructura de Honorarios (Más IVA)</div>
+                                <ul class="subcard-list">
+                                    <li><strong>Aceptación y estructuración:</strong> $45,000.00 MXN (única vez, previo a firma, no reembolsable).</li>
+                                    <li><strong>Administración anual:</strong> $140,000.00 MXN (anualidad anticipada).</li>
+                                    <li><strong>Transmisión de inmuebles:</strong> $2,500.00 MXN por evento/unidad.</li>
+                                    <li><strong>Modificaciones, poderes, reversión/extinción o actos diversos:</strong> $7,500.00 MXN por evento.</li>
+                                </ul>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Condicionantes y Vigencia</div>
+                                <ul class="subcard-list">
+                                    <li><strong>Vigencia de cotización:</strong> 30 días naturales a partir del 20 de noviembre de 2026 (vence 20 dic 2026).</li>
+                                    <li><strong>Actualización:</strong> Anual conforme al INPC (INEGI).</li>
+                                    <li><strong>Requisito patrimonial:</strong> Inmueble libre de gravamen o con anuencia del acreedor hipotecario.</li>
+                                </ul>
+                            </div>
+                        </div>
+        </section>
+
+        <!-- FICHA 03: BANREGIO -->
+        <section id="ficha-banregio" class="card-presentation ficha" style="--bank:#0f9d8f">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Ficha de Cotización · Banregio</h2>
+                </div>
+                <span class="section-tag">APARTADO 03</span>
+            </div>
+            <div class="ficha-top">
+                <div class="ficha-summary">
+                    <span class="badge-id">Opción 02 · Mayor costo de salida</span>
+                    <h3 class="ficha-name">Banco Regional, S.A. (Banregio Grupo Financiero)</h3>
+                    <p class="ficha-intro">Propuesta para Fideicomiso de Desarrollo Inmobiliario A+B, sujeta a aprobación del Comité de Negocios Fiduciarios. Su punto débil es el arancel de transmisión por unidad, el doble que las otras dos.</p>
+                    <div class="ficha-facts">
+<div class="ficha-fact"><span class="ficha-fact-label">Fecha de cotización</span><span class="ficha-fact-value">23 de noviembre de 2026</span></div>
+<div class="ficha-fact"><span class="ficha-fact-label">Vigencia</span><span class="ficha-fact-value">No especificada</span></div>
+<div class="ficha-fact"><span class="ficha-fact-label">Desembolso inicial (año 1)</span><span class="ficha-fact-value">$190 MIL + IVA</span></div>
+<div class="ficha-fact"><span class="ficha-fact-label">Costo proyectado a 3 años</span><span class="ficha-fact-value">$885 MIL + IVA</span></div>
+                    </div>
+                </div>
+                <div class="ficha-radar">
+                    <div class="ficha-radar-title"><span class="legend-swatch" style="background-color:#0f9d8f;"></span>Perfil de costos de la cotización</div>
+                    <div class="ficha-radar-sub">Montos en MXN antes de IVA (1,000 = 1 MIL) · el borde de cada rubro es la cotización más cara; entre más cerca del centro, más barata</div>
+                    <div class="chart-desk">
+<svg viewBox="0 0 540 400" role="img" aria-label="Diagrama radial de Banregio Grupo Financiero">
+<polygon points="270.0,88.0 376.5,165.4 335.8,290.6 204.2,290.6 163.5,165.4" fill="#ffffff" stroke="#e2e6ea" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="270.0,172.0 296.6,191.3 286.5,222.7 253.5,222.7 243.4,191.3" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,144.0 323.3,182.7 302.9,245.3 237.1,245.3 216.7,182.7" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,116.0 349.9,174.0 319.4,268.0 220.6,268.0 190.1,174.0" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270,200 270.0,120.0 346.1,175.3" fill="rgb(15,157,143)" fill-opacity="0.67"/>
+<polygon points="270,200 363.2,169.7 327.6,279.3" fill="rgb(15,157,143)" fill-opacity="0.85"/>
+<polygon points="270,200 335.8,290.6 204.2,290.6" fill="rgb(15,157,143)" fill-opacity="1.00"/>
+<polygon points="270,200 204.2,290.6 163.5,165.4" fill="rgb(15,157,143)" fill-opacity="1.00"/>
+<polygon points="270,200 163.5,165.4 270.0,88.0" fill="rgb(15,157,143)" fill-opacity="1.00"/>
+<polygon points="270.0,172.0 296.6,191.3 286.5,222.7 253.5,222.7 243.4,191.3" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,144.0 323.3,182.7 302.9,245.3 237.1,245.3 216.7,182.7" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,116.0 349.9,174.0 319.4,268.0 220.6,268.0 190.1,174.0" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<line x1="270" y1="200" x2="270.0" y2="88.0" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="376.5" y2="165.4" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="335.8" y2="290.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="204.2" y2="290.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="163.5" y2="165.4" stroke="#ffffff" stroke-width="2"/>
+<g font-family="Inter, sans-serif">
+<text x="348.8" y="79.6" text-anchor="start" font-size="17" fill="#5a6275">Aceptación</text>
+<text x="348.8" y="101.6" text-anchor="start" font-size="19" font-weight="800" fill="#262a36">$50 MIL</text>
+<text x="397.4" y="241.4" text-anchor="start" font-size="17" fill="#5a6275">Admin. Anual</text>
+<text x="397.4" y="263.4" text-anchor="start" font-size="19" font-weight="800" fill="#262a36">$140 MIL</text>
+<text x="270.0" y="334.0" text-anchor="middle" font-size="17" fill="#5a6275">Transmisión x Unidad</text>
+<text x="270.0" y="356.0" text-anchor="middle" font-size="19" font-weight="800" fill="#262a36">$5 MIL c/u</text>
+<text x="142.6" y="241.4" text-anchor="end" font-size="17" fill="#5a6275">Modificaciones</text>
+<text x="142.6" y="263.4" text-anchor="end" font-size="19" font-weight="800" fill="#262a36">$20 MIL</text>
+<text x="191.2" y="79.6" text-anchor="end" font-size="17" fill="#5a6275">Costo Total 3 Años</text>
+<text x="191.2" y="101.6" text-anchor="end" font-size="19" font-weight="800" fill="#262a36">$885 MIL</text>
+</g></svg>
+                    </div>
+                    <div class="chart-mob">
+<svg viewBox="0 0 300 290" role="img" aria-label="Diagrama radial de Banregio Grupo Financiero">
+<polygon points="150.0,28.0 256.5,105.4 215.8,230.6 84.2,230.6 43.5,105.4" fill="#ffffff" stroke="#e2e6ea" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150,140 150.0,60.0 226.1,115.3" fill="rgb(15,157,143)" fill-opacity="0.67"/>
+<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(15,157,143)" fill-opacity="0.85"/>
+<polygon points="150,140 215.8,230.6 84.2,230.6" fill="rgb(15,157,143)" fill-opacity="1.00"/>
+<polygon points="150,140 84.2,230.6 43.5,105.4" fill="rgb(15,157,143)" fill-opacity="1.00"/>
+<polygon points="150,140 43.5,105.4 150.0,28.0" fill="rgb(15,157,143)" fill-opacity="1.00"/>
+<polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<line x1="150" y1="140" x2="150.0" y2="28.0" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="256.5" y2="105.4" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="215.8" y2="230.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="84.2" y2="230.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="43.5" y2="105.4" stroke="#ffffff" stroke-width="2"/>
+<circle cx="225.8" cy="35.6" r="11" fill="#262a36"/>
+<text x="225.8" y="40.4" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">1</text>
+<circle cx="272.7" cy="179.9" r="11" fill="#262a36"/>
+<text x="272.7" y="184.7" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">2</text>
+<circle cx="150.0" cy="269.0" r="11" fill="#262a36"/>
+<text x="150.0" y="273.8" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">3</text>
+<circle cx="27.3" cy="179.9" r="11" fill="#262a36"/>
+<text x="27.3" y="184.7" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">4</text>
+<circle cx="74.2" cy="35.6" r="11" fill="#262a36"/>
+<text x="74.2" y="40.4" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">5</text>
+</svg>
+                    </div>
+<ol class="rubro-list chart-mob">
+<li><span class="rubro-n">1</span><span class="rubro-name">Aceptación</span><strong>$50 MIL</strong></li>
+<li><span class="rubro-n">2</span><span class="rubro-name">Admin. Anual</span><strong>$140 MIL</strong></li>
+<li><span class="rubro-n">3</span><span class="rubro-name">Transmisión x Unidad</span><strong>$5 MIL c/u</strong></li>
+<li><span class="rubro-n">4</span><span class="rubro-name">Modificaciones</span><strong>$20 MIL</strong></li>
+<li><span class="rubro-n">5</span><span class="rubro-name">Costo Total 3 Años</span><strong>$885 MIL</strong></li>
+</ol>
+                </div>
+            </div>
+            <div class="ficha-detail-label">Detalle de la propuesta</div>
+            <div class="subcards-grid">
+                            <div class="subcard subcard-full">
+                                <div class="subcard-label">Asignación Principal y Formalización</div>
+                                <div class="subcard-value">
+                                    <strong>Fideicomiso de Desarrollo Inmobiliario A+B.</strong> El fiduciario elabora el proyecto de contrato sujeto a revisión de las partes para su formalización en contrato privado (con los gastos notariales o de correduría pública a cargo del fideicomitente cuando se requiera escritura pública). Sujeto a aprobación del Comité de Negocios Fiduciarios.
+                                </div>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Estructura de Honorarios (Más IVA)</div>
+                                <ul class="subcard-list">
+                                    <li><strong>Estudio, elaboración y aceptación:</strong> $50,000.00 MXN (única vez a la firma).</li>
+                                    <li><strong>Administración anual:</strong> $140,000.00 MXN (anualidad anticipada).</li>
+                                    <li><strong>Transmisión de unidades resultantes:</strong> $5,000.00 MXN por unidad (el doble que BIM/Actinver).</li>
+                                    <li><strong>Régimen en condominio:</strong> $15,000.00 MXN | <strong>Convenio aportación:</strong> $10,000.00 MXN.</li>
+                                    <li><strong>Modificaciones:</strong> $20,000.00 MXN | <strong>Actos diversos:</strong> $5,000.00 MXN | <strong>Poderes:</strong> $3,500.00 MXN.</li>
+                                </ul>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Cláusulas de Riesgo y Viáticos</div>
+                                <ul class="subcard-list">
+                                    <li><strong>Penalización por litigio:</strong> Incremento automático del 50% en honorarios anuales si el fiduciario es demandado sin negligencia propia.</li>
+                                    <li><strong>Viáticos:</strong> No incluidos fuera de áreas metropolitanas de Monterrey, Guadalajara o CDMX.</li>
+                                    <li><strong>Actualización:</strong> Anual conforme al INPC (INEGI).</li>
+                                </ul>
+                            </div>
+                        </div>
+        </section>
+
+        <!-- FICHA 04: ACTINVER -->
+        <section id="ficha-actinver" class="card-presentation ficha" style="--bank:#262a36">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Ficha de Cotización · Actinver</h2>
+                </div>
+                <span class="section-tag">APARTADO 04</span>
+            </div>
+            <div class="ficha-top">
+                <div class="ficha-summary">
+                    <span class="badge-id">Opción 03 · Mayor costo fijo</span>
+                    <h3 class="ficha-name">Banco Actinver, S.A. (Grupo Financiero Actinver)</h3>
+                    <p class="ficha-intro">Propuesta para Fideicomiso de Administración y Desarrollo Inmobiliario. Tiene la vigencia más amplia e incluye cuentas y SPEI sin costo, pero la aceptación y la anualidad más altas.</p>
+                    <div class="ficha-facts">
+<div class="ficha-fact"><span class="ficha-fact-label">Fecha de cotización</span><span class="ficha-fact-value">24 de noviembre de 2026 (recepción)</span></div>
+<div class="ficha-fact"><span class="ficha-fact-label">Vigencia</span><span class="ficha-fact-value">60 días calendario · vence 23 ene 2027</span></div>
+<div class="ficha-fact"><span class="ficha-fact-label">Desembolso inicial (año 1)</span><span class="ficha-fact-value">$230 MIL + IVA</span></div>
+<div class="ficha-fact"><span class="ficha-fact-label">Costo proyectado a 3 años</span><span class="ficha-fact-value">$760 MIL + IVA</span></div>
+                    </div>
+                </div>
+                <div class="ficha-radar">
+                    <div class="ficha-radar-title"><span class="legend-swatch" style="background-color:#262a36;"></span>Perfil de costos de la cotización</div>
+                    <div class="ficha-radar-sub">Montos en MXN antes de IVA (1,000 = 1 MIL) · el borde de cada rubro es la cotización más cara; entre más cerca del centro, más barata</div>
+                    <div class="chart-desk">
+<svg viewBox="0 0 540 400" role="img" aria-label="Diagrama radial de Banco Actinver">
+<polygon points="270.0,88.0 376.5,165.4 335.8,290.6 204.2,290.6 163.5,165.4" fill="#ffffff" stroke="#e2e6ea" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="270.0,172.0 296.6,191.3 286.5,222.7 253.5,222.7 243.4,191.3" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,144.0 323.3,182.7 302.9,245.3 237.1,245.3 216.7,182.7" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,116.0 349.9,174.0 319.4,268.0 220.6,268.0 190.1,174.0" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270,200 270.0,88.0 376.5,165.4" fill="rgb(38,42,54)" fill-opacity="1.00"/>
+<polygon points="270,200 376.5,165.4 335.8,290.6" fill="rgb(38,42,54)" fill-opacity="1.00"/>
+<polygon points="270,200 302.9,245.3 237.1,245.3" fill="rgb(38,42,54)" fill-opacity="0.42"/>
+<polygon points="270,200 204.2,290.6 163.5,165.4" fill="rgb(38,42,54)" fill-opacity="1.00"/>
+<polygon points="270,200 178.5,170.3 270.0,103.8" fill="rgb(38,42,54)" fill-opacity="0.84"/>
+<polygon points="270.0,172.0 296.6,191.3 286.5,222.7 253.5,222.7 243.4,191.3" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,144.0 323.3,182.7 302.9,245.3 237.1,245.3 216.7,182.7" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,116.0 349.9,174.0 319.4,268.0 220.6,268.0 190.1,174.0" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<line x1="270" y1="200" x2="270.0" y2="88.0" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="376.5" y2="165.4" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="335.8" y2="290.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="204.2" y2="290.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="163.5" y2="165.4" stroke="#ffffff" stroke-width="2"/>
+<g font-family="Inter, sans-serif">
+<text x="348.8" y="79.6" text-anchor="start" font-size="17" fill="#5a6275">Aceptación</text>
+<text x="348.8" y="101.6" text-anchor="start" font-size="19" font-weight="800" fill="#262a36">$70 MIL</text>
+<text x="397.4" y="241.4" text-anchor="start" font-size="17" fill="#5a6275">Admin. Anual</text>
+<text x="397.4" y="263.4" text-anchor="start" font-size="19" font-weight="800" fill="#262a36">$160 MIL</text>
+<text x="270.0" y="334.0" text-anchor="middle" font-size="17" fill="#5a6275">Transmisión x Unidad</text>
+<text x="270.0" y="356.0" text-anchor="middle" font-size="19" font-weight="800" fill="#262a36">$2.5 MIL c/u</text>
+<text x="142.6" y="241.4" text-anchor="end" font-size="17" fill="#5a6275">Modificaciones</text>
+<text x="142.6" y="263.4" text-anchor="end" font-size="19" font-weight="800" fill="#262a36">$20 MIL</text>
+<text x="191.2" y="79.6" text-anchor="end" font-size="17" fill="#5a6275">Costo Total 3 Años</text>
+<text x="191.2" y="101.6" text-anchor="end" font-size="19" font-weight="800" fill="#262a36">$760 MIL</text>
+</g></svg>
+                    </div>
+                    <div class="chart-mob">
+<svg viewBox="0 0 300 290" role="img" aria-label="Diagrama radial de Banco Actinver">
+<polygon points="150.0,28.0 256.5,105.4 215.8,230.6 84.2,230.6 43.5,105.4" fill="#ffffff" stroke="#e2e6ea" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150,140 150.0,28.0 256.5,105.4" fill="rgb(38,42,54)" fill-opacity="1.00"/>
+<polygon points="150,140 256.5,105.4 215.8,230.6" fill="rgb(38,42,54)" fill-opacity="1.00"/>
+<polygon points="150,140 182.9,185.3 117.1,185.3" fill="rgb(38,42,54)" fill-opacity="0.42"/>
+<polygon points="150,140 84.2,230.6 43.5,105.4" fill="rgb(38,42,54)" fill-opacity="1.00"/>
+<polygon points="150,140 58.5,110.3 150.0,43.8" fill="rgb(38,42,54)" fill-opacity="0.84"/>
+<polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<line x1="150" y1="140" x2="150.0" y2="28.0" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="256.5" y2="105.4" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="215.8" y2="230.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="84.2" y2="230.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="43.5" y2="105.4" stroke="#ffffff" stroke-width="2"/>
+<circle cx="225.8" cy="35.6" r="11" fill="#262a36"/>
+<text x="225.8" y="40.4" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">1</text>
+<circle cx="272.7" cy="179.9" r="11" fill="#262a36"/>
+<text x="272.7" y="184.7" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">2</text>
+<circle cx="150.0" cy="269.0" r="11" fill="#262a36"/>
+<text x="150.0" y="273.8" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">3</text>
+<circle cx="27.3" cy="179.9" r="11" fill="#262a36"/>
+<text x="27.3" y="184.7" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">4</text>
+<circle cx="74.2" cy="35.6" r="11" fill="#262a36"/>
+<text x="74.2" y="40.4" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">5</text>
+</svg>
+                    </div>
+<ol class="rubro-list chart-mob">
+<li><span class="rubro-n">1</span><span class="rubro-name">Aceptación</span><strong>$70 MIL</strong></li>
+<li><span class="rubro-n">2</span><span class="rubro-name">Admin. Anual</span><strong>$160 MIL</strong></li>
+<li><span class="rubro-n">3</span><span class="rubro-name">Transmisión x Unidad</span><strong>$2.5 MIL c/u</strong></li>
+<li><span class="rubro-n">4</span><span class="rubro-name">Modificaciones</span><strong>$20 MIL</strong></li>
+<li><span class="rubro-n">5</span><span class="rubro-name">Costo Total 3 Años</span><strong>$760 MIL</strong></li>
+</ol>
+                </div>
+            </div>
+            <div class="ficha-detail-label">Detalle de la propuesta</div>
+            <div class="subcards-grid">
+                            <div class="subcard subcard-full">
+                                <div class="subcard-label">Asignación Principal y Servicios Bancarios Integrados</div>
+                                <div class="subcard-value">
+                                    <strong>Fideicomiso de Administración y Desarrollo Inmobiliario (76 lotes residenciales y 2 macrolotes comerciales).</strong> Incluye sin costo adicional la apertura y manejo de cuentas y subcuentas en Grupo Financiero Actinver, así como dispersiones vía SPEI en moneda nacional a bancos principales. Registra un valor estimado de aportación del inmueble de $75,000,000.00 MXN.
+                                </div>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Estructura de Honorarios (Más IVA)</div>
+                                <ul class="subcard-list">
+                                    <li><strong>Estudio, elaboración y aceptación:</strong> $70,000.00 MXN (única vez a la firma).</li>
+                                    <li><strong>Administración anual:</strong> $160,000.00 MXN (anualidad anticipada).</li>
+                                    <li><strong>Reversión / Transmisión de propiedad:</strong> $2,500.00 MXN por unidad.</li>
+                                    <li><strong>Régimen en condominio:</strong> $15,000.00 MXN | <strong>Convenios modificatorios:</strong> $20,000.00 MXN.</li>
+                                    <li><strong>Poderes, escrituras públicas y contratos privados:</strong> $5,000.00 MXN por acto.</li>
+                                </ul>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Condicionantes y Vigencia</div>
+                                <ul class="subcard-list">
+                                    <li><strong>Vigencia de cotización:</strong> 60 días calendario desde recepción (24 de noviembre de 2026).</li>
+                                    <li><strong>Cargos al patrimonio:</strong> Permite pactar expresamente el pago de honorarios con cargo al patrimonio fideicomitido.</li>
+                                    <li><strong>Actualización:</strong> Anual conforme al INPC publicado por Banco de México.</li>
+                                </ul>
+                            </div>
+                        </div>
+        </section>
+
+        <!-- APARTADO 05: COMPARATIVA FINANCIERA -->
+        <section id="apartado-05" class="card-presentation">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Comparativa Financiera de las Tres Cotizaciones</h2>
+                </div>
+                <span class="section-tag">APARTADO 05</span>
+            </div>
+            <p class="section-intro">
+                Proyección financiera homologada sobre un horizonte operativo estándar de <strong>3 años de vigencia del fideicomiso</strong> y la transmisión individual de las <strong>78 unidades resultantes</strong> (76 lotes habitacionales + 2 macrolotes comerciales), más constitución de régimen en condominio. Cifras expresadas en Pesos Mexicanos (MXN) antes de IVA.
+            </p>
+
+
+            <!-- CAJA RESALTADA EN AMARILLO -->
+            <div class="financial-banner">
+                <div class="fin-metric">
+                    <div class="fin-metric-label">Desembolso Inicial Año 1 (BIM)</div>
+                    <div class="fin-metric-amount">$185,000.00</div>
+                    <div class="fin-metric-sub">Aceptación ($45k) + 1ª Anualidad ($140k) + IVA</div>
+                </div>
+                <div class="fin-metric">
+                    <div class="fin-metric-label">Costo Total Proyectado (BIM · 3 Años)</div>
+                    <div class="fin-metric-amount">$667,500.00</div>
+                    <div class="fin-metric-sub">Incluye 78 transmisiones ($195k) + Condominio ($7.5k)</div>
+                </div>
+                <div class="fin-metric">
+                    <div class="fin-metric-label">Ahorro Neto vs Actinver / Banregio</div>
+                    <div class="fin-metric-amount">$92,500 - $217,500</div>
+                    <div class="fin-metric-sub">Diferencial favorable en horizonte operativo de 3 años</div>
+                </div>
+            </div>
+
+            <!-- TABLA COMPARATIVA MATRICIAL -->
+            <div class="table-responsive">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th class="sticky-col">Concepto / Rubro Fiduciario</th>
+                            <th>BIM (Banco Inmobiliario)</th>
+                            <th>Banregio</th>
+                            <th>Banco Actinver</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="sticky-col">Estudio, Elaboración y Aceptación</td>
+                            <td class="cell-best">$45,000.00 MXN</td>
+                            <td>$50,000.00 MXN</td>
+                            <td class="cell-warn">$70,000.00 MXN</td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Administración Anual (Anticipada)</td>
+                            <td class="cell-best">$140,000.00 MXN</td>
+                            <td class="cell-best">$140,000.00 MXN</td>
+                            <td class="cell-warn">$160,000.00 MXN</td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Transmisión por Unidad (78 Unidades)</td>
+                            <td class="cell-best">$2,500.00 c/u ($195,000)</td>
+                            <td class="cell-warn">$5,000.00 c/u ($390,000)</td>
+                            <td class="cell-best">$2,500.00 c/u ($195,000)</td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Régimen de Propiedad en Condominio</td>
+                            <td class="cell-best">$7,500.00 MXN (Acto diverso)</td>
+                            <td>$15,000.00 MXN</td>
+                            <td>$15,000.00 MXN</td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Convenios Modificatorios</td>
+                            <td class="cell-best">$7,500.00 MXN</td>
+                            <td>$20,000.00 MXN</td>
+                            <td>$20,000.00 MXN</td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Otorgamiento de Poderes</td>
+                            <td>$7,500.00 MXN</td>
+                            <td class="cell-best">$3,500.00 MXN</td>
+                            <td>$5,000.00 MXN</td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Otros Actos Jurídicos / Contratos</td>
+                            <td>$7,500.00 MXN</td>
+                            <td class="cell-best">$5,000.00 MXN</td>
+                            <td class="cell-best">$5,000.00 MXN</td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Convenio de Aportación Inmueble</td>
+                            <td>Incluido en constitución</td>
+                            <td>$10,000.00 MXN</td>
+                            <td>Incluido en constitución</td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Manejo de Cuentas y SPEI Nacional</td>
+                            <td>Tarifas bancarias vigentes</td>
+                            <td>No especificado</td>
+                            <td class="cell-best">Sin comisión en Actinver</td>
+                        </tr>
+                        <tr>
+                            <td class="sticky-col">Vigencia de la Cotización</td>
+                            <td>30 días naturales</td>
+                            <td>No especificada</td>
+                            <td class="cell-best">60 días calendario</td>
+                        </tr>
+                        <tr class="row-highlight">
+                            <td class="sticky-col">Desembolso Inicial (Firma Año 1)</td>
+                            <td>$185,000.00 MXN + IVA</td>
+                            <td>$190,000.00 MXN + IVA</td>
+                            <td>$230,000.00 MXN + IVA</td>
+                        </tr>
+                        <tr class="row-highlight">
+                            <td class="sticky-col">Costo Acumulado Proyectado (3 Años*)</td>
+                            <td>$667,500.00 MXN + IVA</td>
+                            <td>$885,000.00 MXN + IVA</td>
+                            <td>$760,000.00 MXN + IVA</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-footnote">
+                *Nota de cálculo: El Costo Acumulado Proyectado a 3 años considera: (1) Aceptación + (3) Anualidades de administración + (78) Transmisiones de propiedad (76 lotes habitacionales y 2 macrolotes comerciales) + (1) Firma de régimen de propiedad en condominio. No incluye inflación anual (INPC), honorarios notariales, impuestos locales ni actos extraordinarios.
+            </p>
+        
+        </section>
+
+        <!-- APARTADO 06: CONCLUSIONES -->
+        <section id="apartado-06" class="card-presentation conclusiones">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Conclusiones y Recomendación</h2>
+                </div>
+                <span class="section-tag">APARTADO 06</span>
+            </div>
+            <p class="section-intro">
+                Los costos de las tres cotizaciones superpuestos en un solo diagrama, el hallazgo que define la decisión y la hoja de ruta recomendada para formalizar el fideicomiso.
+            </p>
+            <div class="diag-layout">
+                <div>
+                    <div class="verdict">
+                        <div class="verdict-label">Recomendación</div>
+                        <div class="verdict-title">Banco Inmobiliario Mexicano (BIM)</div>
+                        <p class="verdict-text">Menor costo proyectado a 3 años (<strong>$667.5 MIL + IVA</strong>, frente a $760 MIL de Actinver y $885 MIL de Banregio) y alcance contractual explícito para créditos puente y reversión. Su vigencia es la más corta: vence el <strong>20 de diciembre de 2026</strong>.</p>
+                    </div>
+                    <div class="critical-note">
+                        <div class="critical-note-title">Nota de Análisis Técnico Crítico</div>
+                        <p class="critical-note-text">
+                            El factor determinante de eficiencia financiera en un desarrollo de <strong>78 unidades privativas</strong> no es la anualidad fija, sino el arancel unitario por escrituración de salida. Banregio duplica el costo por transmisión ($5,000 MXN vs $2,500 MXN en BIM y Actinver), generando un sobrecosto directo de <strong>$195,000.00 MXN + IVA</strong> únicamente en la etapa de escrituración a compradores finales. Adicionalmente, BIM detalla explícitamente los fines de garantía para créditos puente y reversión, reduciendo fricciones en la redacción contractual.
+                        </p>
+                    </div>
+                    <div class="critical-note verdict-caveat">
+                        <div class="critical-note-title">Antes de decidir</div>
+                        <p class="critical-note-text">Ninguna cotización constituye aceptación definitiva. La constitución formal depende de la validación del expediente KYC/predial y de la aprobación del Comité Fiduciario correspondiente.</p>
+                    </div>
+                </div>
+                <div class="radar-box">
+                    <div class="radar-title">Comparativo de Costos por Rubro</div>
+                    <div class="radar-subtitle">Superposición de las tres cotizaciones · montos en MXN antes de IVA (1,000 = 1 MIL)</div>
+                    <div class="radar-legend">
+<span class="legend-item"><span class="legend-swatch" style="background-color:#Ffbc06;border:1px solid #262a36;"></span>BIM · $667.5 MIL</span>
+<span class="legend-item"><span class="legend-swatch" style="background-color:#262a36;"></span>Actinver · $760 MIL</span>
+<span class="legend-item"><span class="legend-swatch" style="background-color:#0f9d8f;"></span>Banregio · $885 MIL</span>
+                    </div>
+                    <div class="radar-svg-wrap chart-desk">
+<svg viewBox="0 0 560 450" role="img" aria-label="Diagrama radial superpuesto de BIM, Actinver y Banregio">
+<polygon points="280.0,107.0 392.2,188.5 349.4,320.5 210.6,320.5 167.8,188.5" fill="#ffffff" stroke="#e2e6ea" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="280" y1="225" x2="280.0" y2="107.0" stroke="#e2e6ea" stroke-width="1.2"/>
+<line x1="280" y1="225" x2="392.2" y2="188.5" stroke="#e2e6ea" stroke-width="1.2"/>
+<line x1="280" y1="225" x2="349.4" y2="320.5" stroke="#e2e6ea" stroke-width="1.2"/>
+<line x1="280" y1="225" x2="210.6" y2="320.5" stroke="#e2e6ea" stroke-width="1.2"/>
+<line x1="280" y1="225" x2="167.8" y2="188.5" stroke="#e2e6ea" stroke-width="1.2"/>
+<polygon points="280,225 280.0,140.7 360.1,199.0" fill="rgb(15,157,143)" fill-opacity="0.24"/>
+<polygon points="280,225 378.2,193.1 340.7,308.5" fill="rgb(15,157,143)" fill-opacity="0.24"/>
+<polygon points="280,225 349.4,320.5 210.6,320.5" fill="rgb(15,157,143)" fill-opacity="0.24"/>
+<polygon points="280,225 210.6,320.5 167.8,188.5" fill="rgb(15,157,143)" fill-opacity="0.24"/>
+<polygon points="280,225 167.8,188.5 280.0,107.0" fill="rgb(15,157,143)" fill-opacity="0.24"/>
+<polygon points="280,225 280.0,107.0 392.2,188.5" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="280,225 392.2,188.5 349.4,320.5" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="280,225 314.7,272.7 245.3,272.7" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="280,225 210.6,320.5 167.8,188.5" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="280,225 183.6,193.7 280.0,123.6" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="280,225 280.0,149.1 352.2,201.6" fill="rgb(255,188,6)" fill-opacity="0.32"/>
+<polygon points="280,225 378.2,193.1 340.7,308.5" fill="rgb(255,188,6)" fill-opacity="0.32"/>
+<polygon points="280,225 314.7,272.7 245.3,272.7" fill="rgb(255,188,6)" fill-opacity="0.32"/>
+<polygon points="280,225 254.0,260.8 237.9,211.3" fill="rgb(255,188,6)" fill-opacity="0.32"/>
+<polygon points="280,225 195.4,197.5 280.0,136.0" fill="rgb(255,188,6)" fill-opacity="0.32"/>
+<polygon points="280.0,195.5 308.1,215.9 297.3,248.9 262.7,248.9 251.9,215.9" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="280.0,166.0 336.1,206.8 314.7,272.7 245.3,272.7 223.9,206.8" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="280.0,136.5 364.2,197.7 332.0,296.6 228.0,296.6 195.8,197.7" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<path d="M280.0,140.7 L360.1,199.0 L378.2,193.1 L340.7,308.5 L349.4,320.5 L210.6,320.5 L210.6,320.5 L167.8,188.5 L167.8,188.5 L280.0,107.0 Z" fill="none" stroke="#0b7f74" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<path d="M280.0,107.0 L392.2,188.5 L392.2,188.5 L349.4,320.5 L314.7,272.7 L245.3,272.7 L210.6,320.5 L167.8,188.5 L183.6,193.7 L280.0,123.6 Z" fill="none" stroke="#262a36" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M280.0,149.1 L352.2,201.6 L378.2,193.1 L340.7,308.5 L314.7,272.7 L245.3,272.7 L254.0,260.8 L237.9,211.3 L195.4,197.5 L280.0,136.0 Z" fill="none" stroke="#d99f00" stroke-width="2.4" stroke-linejoin="round"/>
+<g font-family="Inter, sans-serif">
+<text x="361.1" y="69.4" text-anchor="start" font-size="13" font-weight="800" fill="#262a36">Aceptación</text>
+<text x="361.1" y="85.4" text-anchor="start" font-size="11.5" font-weight="700" fill="#a87b00">BIM $45 MIL</text>
+<text x="361.1" y="99.4" text-anchor="start" font-size="11.5" font-weight="700" fill="#262a36">Actinver $70 MIL</text>
+<text x="361.1" y="113.4" text-anchor="start" font-size="11.5" font-weight="700" fill="#0b7f74">Banregio $50 MIL</text>
+<text x="411.2" y="267.6" text-anchor="start" font-size="13" font-weight="800" fill="#262a36">Admin. Anual</text>
+<text x="411.2" y="283.6" text-anchor="start" font-size="11.5" font-weight="700" fill="#a87b00">BIM $140 MIL</text>
+<text x="411.2" y="297.6" text-anchor="start" font-size="11.5" font-weight="700" fill="#262a36">Actinver $160 MIL</text>
+<text x="411.2" y="311.6" text-anchor="start" font-size="11.5" font-weight="700" fill="#0b7f74">Banregio $140 MIL</text>
+<text x="280.0" y="363.0" text-anchor="middle" font-size="13" font-weight="800" fill="#262a36">Transmisión x Unidad</text>
+<text x="280.0" y="379.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a87b00">BIM $2.5 MIL c/u</text>
+<text x="280.0" y="393.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#262a36">Actinver $2.5 MIL c/u</text>
+<text x="280.0" y="407.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b7f74">Banregio $5 MIL c/u</text>
+<text x="148.8" y="267.6" text-anchor="end" font-size="13" font-weight="800" fill="#262a36">Modificaciones</text>
+<text x="148.8" y="283.6" text-anchor="end" font-size="11.5" font-weight="700" fill="#a87b00">BIM $7.5 MIL</text>
+<text x="148.8" y="297.6" text-anchor="end" font-size="11.5" font-weight="700" fill="#262a36">Actinver $20 MIL</text>
+<text x="148.8" y="311.6" text-anchor="end" font-size="11.5" font-weight="700" fill="#0b7f74">Banregio $20 MIL</text>
+<text x="198.9" y="69.4" text-anchor="end" font-size="13" font-weight="800" fill="#262a36">Costo Total 3 Años</text>
+<text x="198.9" y="85.4" text-anchor="end" font-size="11.5" font-weight="700" fill="#a87b00">BIM $667.5 MIL</text>
+<text x="198.9" y="99.4" text-anchor="end" font-size="11.5" font-weight="700" fill="#262a36">Actinver $760 MIL</text>
+<text x="198.9" y="113.4" text-anchor="end" font-size="11.5" font-weight="700" fill="#0b7f74">Banregio $885 MIL</text>
+</g></svg>
+                    </div>
+                    <div class="radar-svg-wrap chart-mob">
+<svg viewBox="0 0 300 290" role="img" aria-label="Diagrama radial superpuesto de BIM, Actinver y Banregio">
+<polygon points="150.0,28.0 256.5,105.4 215.8,230.6 84.2,230.6 43.5,105.4" fill="#ffffff" stroke="#e2e6ea" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="150" y1="140" x2="150.0" y2="28.0" stroke="#e2e6ea" stroke-width="1.2"/>
+<line x1="150" y1="140" x2="256.5" y2="105.4" stroke="#e2e6ea" stroke-width="1.2"/>
+<line x1="150" y1="140" x2="215.8" y2="230.6" stroke="#e2e6ea" stroke-width="1.2"/>
+<line x1="150" y1="140" x2="84.2" y2="230.6" stroke="#e2e6ea" stroke-width="1.2"/>
+<line x1="150" y1="140" x2="43.5" y2="105.4" stroke="#e2e6ea" stroke-width="1.2"/>
+<polygon points="150,140 150.0,60.0 226.1,115.3" fill="rgb(15,157,143)" fill-opacity="0.24"/>
+<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(15,157,143)" fill-opacity="0.24"/>
+<polygon points="150,140 215.8,230.6 84.2,230.6" fill="rgb(15,157,143)" fill-opacity="0.24"/>
+<polygon points="150,140 84.2,230.6 43.5,105.4" fill="rgb(15,157,143)" fill-opacity="0.24"/>
+<polygon points="150,140 43.5,105.4 150.0,28.0" fill="rgb(15,157,143)" fill-opacity="0.24"/>
+<polygon points="150,140 150.0,28.0 256.5,105.4" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="150,140 256.5,105.4 215.8,230.6" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="150,140 182.9,185.3 117.1,185.3" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="150,140 84.2,230.6 43.5,105.4" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="150,140 58.5,110.3 150.0,43.8" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="150,140 150.0,68.0 218.5,117.7" fill="rgb(255,188,6)" fill-opacity="0.32"/>
+<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(255,188,6)" fill-opacity="0.32"/>
+<polygon points="150,140 182.9,185.3 117.1,185.3" fill="rgb(255,188,6)" fill-opacity="0.32"/>
+<polygon points="150,140 125.3,174.0 110.1,127.0" fill="rgb(255,188,6)" fill-opacity="0.32"/>
+<polygon points="150,140 69.7,113.9 150.0,55.6" fill="rgb(255,188,6)" fill-opacity="0.32"/>
+<polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<path d="M150.0,60.0 L226.1,115.3 L243.2,109.7 L207.6,219.3 L215.8,230.6 L84.2,230.6 L84.2,230.6 L43.5,105.4 L43.5,105.4 L150.0,28.0 Z" fill="none" stroke="#0b7f74" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<path d="M150.0,28.0 L256.5,105.4 L256.5,105.4 L215.8,230.6 L182.9,185.3 L117.1,185.3 L84.2,230.6 L43.5,105.4 L58.5,110.3 L150.0,43.8 Z" fill="none" stroke="#262a36" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M150.0,68.0 L218.5,117.7 L243.2,109.7 L207.6,219.3 L182.9,185.3 L117.1,185.3 L125.3,174.0 L110.1,127.0 L69.7,113.9 L150.0,55.6 Z" fill="none" stroke="#d99f00" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="225.8" cy="35.6" r="11" fill="#262a36"/>
+<text x="225.8" y="40.4" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">1</text>
+<circle cx="272.7" cy="179.9" r="11" fill="#262a36"/>
+<text x="272.7" y="184.7" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">2</text>
+<circle cx="150.0" cy="269.0" r="11" fill="#262a36"/>
+<text x="150.0" y="273.8" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">3</text>
+<circle cx="27.3" cy="179.9" r="11" fill="#262a36"/>
+<text x="27.3" y="184.7" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">4</text>
+<circle cx="74.2" cy="35.6" r="11" fill="#262a36"/>
+<text x="74.2" y="40.4" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">5</text>
+</svg>
+                    </div>
+<ol class="rubro-list rubro-list-merge chart-mob">
+<li><div class="rubro-head"><span class="rubro-n">1</span><span class="rubro-name">Aceptación</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#a87b00"><i style="background:#Ffbc06"></i>BIM <b>$45 MIL</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$70 MIL</b></span><span class="rubro-chip" style="--c:#0b7f74"><i style="background:#0f9d8f"></i>Banregio <b>$50 MIL</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">2</span><span class="rubro-name">Admin. Anual</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#a87b00"><i style="background:#Ffbc06"></i>BIM <b>$140 MIL</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$160 MIL</b></span><span class="rubro-chip" style="--c:#0b7f74"><i style="background:#0f9d8f"></i>Banregio <b>$140 MIL</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">3</span><span class="rubro-name">Transmisión x Unidad</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#a87b00"><i style="background:#Ffbc06"></i>BIM <b>$2.5 MIL c/u</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$2.5 MIL c/u</b></span><span class="rubro-chip" style="--c:#0b7f74"><i style="background:#0f9d8f"></i>Banregio <b>$5 MIL c/u</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">4</span><span class="rubro-name">Modificaciones</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#a87b00"><i style="background:#Ffbc06"></i>BIM <b>$7.5 MIL</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$20 MIL</b></span><span class="rubro-chip" style="--c:#0b7f74"><i style="background:#0f9d8f"></i>Banregio <b>$20 MIL</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">5</span><span class="rubro-name">Costo Total 3 Años</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#a87b00"><i style="background:#Ffbc06"></i>BIM <b>$667.5 MIL</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$760 MIL</b></span><span class="rubro-chip" style="--c:#0b7f74"><i style="background:#0f9d8f"></i>Banregio <b>$885 MIL</b></span></div></li>
+</ol>
+                    <div class="radar-note">Cada rubro se mide contra la cotización más cara en ese rubro: el borde es el monto más alto. Entre más cerca del centro, más barata. Las líneas punteadas marcan 25%, 50% y 75% de ese monto.</div>
+                </div>
+            </div>
+            <h3 class="sub-heading">Hoja de ruta recomendada</h3>
+            <div class="roadmap-grid">
+                <article class="roadmap-step">
+                    <span class="step-number">01</span>
+                    <h3 class="step-title">Selección de Institución Fiduciaria</h3>
+                    <p class="step-desc">
+                        Priorizar <strong>Banco Inmobiliario Mexicano (BIM)</strong> por ofrecer el menor costo acumulado proyectado ($667,500 MXN + IVA en horizonte de 3 años) y alcance operativo explícito para créditos puente, reversión y comercialización de 78 unidades privativas.
+                    </p>
+                </article>
+                <article class="roadmap-step">
+                    <span class="step-number">02</span>
+                    <h3 class="step-title">Negociación de Cláusulas de Control</h3>
+                    <p class="step-desc">
+                        Solicitar ajuste en el arancel de transmisión de unidades si se evalúa Banregio ($5,000 vs $2,500 MXN en BIM/Actinver) y acotar el concepto de "actos jurídicos diversos" para evitar cobros recurrentes durante la etapa de permisos y licencias.
+                    </p>
+                </article>
+                <article class="roadmap-step">
+                    <span class="step-number">03</span>
+                    <h3 class="step-title">Integración de Expediente KYC y Predio</h3>
+                    <p class="step-desc">
+                        Recabar escritura inscrita en RPP, Certificado de Libertad de Gravamen (o anuencia de acreedor hipotecario), boletas de predial, expedientes KYC/FATCA/Beneficiario Controlador de Persona Física (Fideicomitente A) y Persona Moral (Fideicomitente B).
+                    </p>
+                </article>
+                <article class="roadmap-step">
+                    <span class="step-number">04</span>
+                    <h3 class="step-title">Dictaminación en Comité y Firma</h3>
+                    <p class="step-desc">
+                        Someter el expediente completo a Comité Fiduciario antes del vencimiento de vigencia de la cotización (<strong>20 de diciembre de 2026</strong> para BIM; <strong>23 de enero de 2027</strong> para Actinver) y liquidar honorarios de aceptación y primera anualidad.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- APARTADO 07: DOCUMENTOS -->
+        <section id="apartado-07" class="card-presentation">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Inventario de Documentos Analizados y Requerimientos</h2>
+                </div>
+                <span class="section-tag">APARTADO 07</span>
+            </div>
+            <p class="section-intro">
+                Registro de propuestas fiduciarias revisadas y matriz de documentación requerida para la apertura de expediente y dictaminación ante Comité Fiduciario.
+            </p>
+
+
+            <div class="table-responsive">
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Documento / Expediente</th>
+                            <th>Estatus</th>
+                            <th>Observaciones Técnicas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="doc-id">DOC-01</span></td>
+                            <td><strong>Cotización Banco Inmobiliario Mexicano (BIM)</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Fecha: 20 de noviembre de 2026</span></td>
+                            <td><span class="status-pill">Recibido · Vigente 30d</span></td>
+                            <td>Contempla Fideicomiso Irrevocable de Administración e Inversión con Derecho a Reversión sobre 7 Has. (valor proyecto $350 MDP, 76 lotes y 2 macrolotes).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="doc-id">DOC-02</span></td>
+                            <td><strong>Cotización Banregio Grupo Financiero</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Fecha: 23 de noviembre de 2026</span></td>
+                            <td><span class="status-pill">Recibido · En Revisión</span></td>
+                            <td>Tarifa aplicable a Fideicomiso de Desarrollo Inmobiliario A+B. Requiere autorización del Comité de Negocios Fiduciarios; arancel alto en escrituración individual ($5,000 MXN).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="doc-id">DOC-03</span></td>
+                            <td><strong>Propuesta Banco Actinver</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Fecha: 24 de noviembre de 2026</span></td>
+                            <td><span class="status-pill">Recibido · Vigente 60d</span></td>
+                            <td>Propuesta indicativa para 76 lotes residenciales y 2 macrolotes comerciales. Registra valor estimado del predio en $75 MDP e incluye manejo de cuentas/SPEI sin costo.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="doc-id">DOC-04</span></td>
+                            <td><strong>Expediente Fideicomitente A (Persona Física Aportante)</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Formatos KYC, FATCA, Beneficiario Controlador y Aviso de Privacidad</span></td>
+                            <td><span class="status-pill">Por Integrar</span></td>
+                            <td>Requiere INE/Pasaporte vigente, Constancia de Situación Fiscal (&lt;3 meses), FIEL, comprobante de domicilio (&lt;3 meses), acta de matrimonio e ID de cónyuge (en su caso).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="doc-id">DOC-05</span></td>
+                            <td><strong>Expediente Fideicomitente B (Persona Moral Desarrolladora)</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Acta constitutiva, estructura accionaria, poderes y KYC/FATCA</span></td>
+                            <td><span class="status-pill">Por Integrar</span></td>
+                            <td>Requiere testimonios inscritos en RPP, identificación y actas de matrimonio de accionistas con participación &gt;15%, CSF (&lt;3 meses) y expedientes de Representantes Legales.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="doc-id">DOC-06</span></td>
+                            <td><strong>Documentación Patrimonial del Predio Rústico (7 Has.)</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Ubicación: Municipio de Tizapán El Alto, Jalisco</span></td>
+                            <td><span class="status-pill">Por Integrar</span></td>
+                            <td>Escritura pública inscrita en RPP, Certificado de Libertad de Gravamen vigente (o anuencia expresa del acreedor hipotecario), boletas de predial y factibilidades en trámite.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        
+        </section>
+
+    </main>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-logos-stack">
+                <div class="logo-wrapper">
+                    <img src="logo.png" alt="DOXUS" class="footer-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="rounded logo-fallback footer-logo-fallback" style="display:none;">D</div>
+                </div>
+                <div class="logo-wrapper">
+                    <img src="logo-coparmex-blanco.png" alt="COPARMEX" class="partner-logo-footer" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                    <span class="partner-badge-fallback" style="display:none;">COPARMEX</span>
+                </div>
+            </div>
+            <div class="footer-texts">
+                <div class="footer-signature">MAXIMILIANO ARÉCHIGA-MORALES</div>
+                <div class="footer-copyright">DOXUS EN COLABORACIÓN CON EL MTRO. RUBÉN SANTANA PARTIDA · © 2026 DOXUS - TODOS LOS DERECHOS RESERVADOS</div>
+                <p class="footer-disclaimer">
+                    LA INFORMACIÓN PRESENTADA AQUÍ ES UN RESUMEN GENERAL DE LA OPERACIÓN QUE FUE REFERIDA PARA SU REVISIÓN. SE RECOMIENDA CONSULTAR CADA CONTRATO RELACIONADO Y COMENTAR CON EL PROFESIONISTA DE SU CONFIANZA EL ALCANCE DE LAS DECISIONES.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const VALID_PASS = 'TIZAPAN';
+            const STORAGE_KEY = 'doxus_tizapan_unlocked';
+            const lockScreen = document.getElementById('lock-screen');
+            const lockForm = document.getElementById('lock-form');
+            const lockInput = document.getElementById('lock-password');
+            const lockError = document.getElementById('lock-error');
+
+            function getSessionUnlocked() {
+                try {
+                    return sessionStorage.getItem(STORAGE_KEY) === 'true';
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function setSessionUnlocked() {
+                try {
+                    sessionStorage.setItem(STORAGE_KEY, 'true');
+                } catch (e) {
+                    // Fallback silencioso para entornos con iframes restringidos
+                }
+            }
+
+            function unlockReport() {
+                lockScreen.classList.add('unlocked');
+                setSessionUnlocked();
+            }
+
+            if (getSessionUnlocked()) {
+                unlockReport();
+            }
+
+            lockForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const value = lockInput.value.trim();
+                if (value === VALID_PASS) {
+                    lockError.textContent = '';
+                    unlockReport();
+                } else {
+                    lockError.textContent = 'Clave incorrecta. Verifique la contraseña proporcionada.';
+                    lockInput.focus();
+                    lockInput.select();
+                }
+            });
+
+            // Acordeones individuales
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(function (header) {
+                header.addEventListener('click', function () {
+                    const item = header.closest('.accordion-item');
+                    const isOpen = item.classList.toggle('open');
+                    header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                    updateToggleAllLabel();
+                });
+            });
+
+            // Botón Colapsar / Expandir Todas las Tarjetas
+            const toggleAllBtn = document.getElementById('toggle-all-btn');
+            const accordionItems = document.querySelectorAll('.accordion-item');
+
+            function updateToggleAllLabel() {
+                if (!toggleAllBtn) return;
+                const anyOpen = Array.from(accordionItems).some(function (item) {
+                    return item.classList.contains('open');
+                });
+                toggleAllBtn.textContent = anyOpen
+                    ? 'Colapsar Todas las Tarjetas'
+                    : 'Expandir Todas las Tarjetas';
+            }
+
+            if (toggleAllBtn) toggleAllBtn.addEventListener('click', function () {
+                const anyOpen = Array.from(accordionItems).some(function (item) {
+                    return item.classList.contains('open');
+                });
+                accordionItems.forEach(function (item) {
+                    const header = item.querySelector('.accordion-header');
+                    if (anyOpen) {
+                        item.classList.remove('open');
+                        header.setAttribute('aria-expanded', 'false');
+                    } else {
+                        item.classList.add('open');
+                        header.setAttribute('aria-expanded', 'true');
+                    }
+                });
+                updateToggleAllLabel();
+            });
+        })();
+    </script>
+</body>
+</html>
