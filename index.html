@@ -869,10 +869,10 @@
         }
 
         .radar-legend {
-            display: flex;
+            display: grid;
+            grid-template-columns: repeat(2, max-content);
             justify-content: center;
-            gap: 1.25rem;
-            flex-wrap: wrap;
+            gap: 0.5rem 1.75rem;
             margin-bottom: 0.75rem;
             font-size: 0.8rem;
             font-weight: 700;
@@ -964,8 +964,8 @@
         }
 
         .rubro-chips {
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 0.35rem 0.9rem;
             padding-left: 2rem;
         }
@@ -999,6 +999,7 @@
             .radar-svg-wrap.chart-mob {
                 max-width: 340px;
             }
+
         }
         .radar-note {
             font-size: 0.75rem;
@@ -1059,8 +1060,14 @@
         /* ESTRUCTURA POR FICHAS */
         .quote-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 1.25rem;
+        }
+
+        @media (max-width: 640px) {
+            .quote-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         .quote-tile {
@@ -1469,9 +1476,10 @@
                 <a href="#ficha-bim">02. BIM</a>
                 <a href="#ficha-banregio">03. Banregio</a>
                 <a href="#ficha-actinver">04. Actinver</a>
-                <a href="#apartado-05">05. Comparativa</a>
-                <a href="#apartado-06">06. Conclusiones</a>
-                <a href="#apartado-07">07. Documentos</a>
+                <a href="#ficha-invex">05. Invex</a>
+                <a href="#apartado-06">06. Comparativa</a>
+                <a href="#apartado-07">07. Conclusiones</a>
+                <a href="#apartado-08">08. Documentos</a>
             </nav>
         </div>
     </header>
@@ -1485,12 +1493,12 @@
             </div>
             <h1 class="hero-title">Comparativa de Propuestas Fiduciarias</h1>
             <p class="hero-desc">
-                Tres cotizaciones (BIM, Banregio y Actinver) para el fideicomiso del desarrollo A+B en Tizapán El Alto, Jalisco: 7 hectáreas y 78 unidades.
+                Cuatro cotizaciones (BIM, Banregio, Actinver e Invex) para el fideicomiso del desarrollo A+B en Tizapán El Alto, Jalisco: 7 hectáreas y 78 unidades.
             </p>
             <div class="hero-meta-strip">
                 <div class="meta-item">
-                    <span class="meta-label">Emisión</span>
-                    <span class="meta-value">26 nov 2026</span>
+                    <span class="meta-label">Actualización</span>
+                    <span class="meta-value">3 dic 2026</span>
                 </div>
                 <div class="meta-item">
                     <span class="meta-label">Referencia</span>
@@ -1517,10 +1525,10 @@
                 <span class="section-tag">APARTADO 01</span>
             </div>
             <p class="section-intro">
-                Se recibieron tres propuestas para la constitución y administración del fideicomiso. Cada una se analiza en su propia ficha; al final se comparan lado a lado y se presentan las conclusiones.
+                Se recibieron cuatro propuestas para la constitución y administración del fideicomiso. Cada una se analiza en su propia ficha; al final se comparan lado a lado y se presentan las conclusiones.
             </p>
             <div class="quote-grid">
-                <a class="quote-tile" href="#ficha-bim" style="--bank:#Ffbc06">
+                <a class="quote-tile" href="#ficha-bim" style="--bank:#0f7c74">
                     <span class="quote-date">20 de noviembre de 2026</span>
                     <span class="quote-name">BIM</span>
                     <span class="quote-full">Banco Inmobiliario Mexicano</span>
@@ -1528,7 +1536,7 @@
                     <span class="quote-row"><span>Costo a 3 años</span><strong>$667.5 MIL</strong></span>
                     <span class="quote-link">Ver ficha →</span>
                 </a>
-                <a class="quote-tile" href="#ficha-banregio" style="--bank:#0f9d8f">
+                <a class="quote-tile" href="#ficha-banregio" style="--bank:#f08a24">
                     <span class="quote-date">23 de noviembre de 2026</span>
                     <span class="quote-name">Banregio</span>
                     <span class="quote-full">Banregio Grupo Financiero</span>
@@ -1544,11 +1552,19 @@
                     <span class="quote-row"><span>Costo a 3 años</span><strong>$760 MIL</strong></span>
                     <span class="quote-link">Ver ficha →</span>
                 </a>
+                <a class="quote-tile" href="#ficha-invex" style="--bank:#c4502a">
+                    <span class="quote-date">3 de diciembre de 2026</span>
+                    <span class="quote-name">Invex</span>
+                    <span class="quote-full">Banco INVEX, INVEX Grupo Financiero</span>
+                    <span class="quote-row"><span>Vigencia</span><strong>15 días naturales</strong></span>
+                    <span class="quote-row"><span>Costo a 3 años</span><strong>$745.5 MIL</strong></span>
+                    <span class="quote-link">Ver ficha →</span>
+                </a>
             </div>
         </section>
 
         <!-- FICHA 02: BIM -->
-        <section id="ficha-bim" class="card-presentation ficha" style="--bank:#Ffbc06">
+        <section id="ficha-bim" class="card-presentation ficha" style="--bank:#0f7c74">
             <div class="card-header">
                 <div class="card-title-group">
                     <span class="title-accent-bar"></span>
@@ -1569,7 +1585,7 @@
                     </div>
                 </div>
                 <div class="ficha-radar">
-                    <div class="ficha-radar-title"><span class="legend-swatch" style="background-color:#Ffbc06;border:1px solid #262a36;"></span>Perfil de costos de la cotización</div>
+                    <div class="ficha-radar-title"><span class="legend-swatch" style="background-color:#0f7c74;"></span>Perfil de costos de la cotización</div>
                     <div class="ficha-radar-sub">Montos en MXN antes de IVA (1,000 = 1 MIL) · el borde de cada rubro es la cotización más cara; entre más cerca del centro, más barata</div>
                     <div class="chart-desk">
 <svg viewBox="0 0 540 400" role="img" aria-label="Diagrama radial de Banco Inmobiliario Mexicano">
@@ -1577,11 +1593,11 @@
 <polygon points="270.0,172.0 296.6,191.3 286.5,222.7 253.5,222.7 243.4,191.3" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="270.0,144.0 323.3,182.7 302.9,245.3 237.1,245.3 216.7,182.7" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="270.0,116.0 349.9,174.0 319.4,268.0 220.6,268.0 190.1,174.0" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
-<polygon points="270,200 270.0,128.0 338.5,177.7" fill="rgb(255,188,6)" fill-opacity="0.58"/>
-<polygon points="270,200 363.2,169.7 327.6,279.3" fill="rgb(255,188,6)" fill-opacity="0.85"/>
-<polygon points="270,200 302.9,245.3 237.1,245.3" fill="rgb(255,188,6)" fill-opacity="0.42"/>
-<polygon points="270,200 245.3,234.0 230.1,187.0" fill="rgb(255,188,6)" fill-opacity="0.30"/>
-<polygon points="270,200 189.7,173.9 270.0,115.6" fill="rgb(255,188,6)" fill-opacity="0.71"/>
+<polygon points="270,200 270.0,128.0 338.5,177.7" fill="rgb(15,124,116)" fill-opacity="0.58"/>
+<polygon points="270,200 363.2,169.7 327.6,279.3" fill="rgb(15,124,116)" fill-opacity="0.85"/>
+<polygon points="270,200 302.9,245.3 237.1,245.3" fill="rgb(15,124,116)" fill-opacity="0.42"/>
+<polygon points="270,200 245.3,234.0 230.1,187.0" fill="rgb(15,124,116)" fill-opacity="0.30"/>
+<polygon points="270,200 189.7,173.9 270.0,115.6" fill="rgb(15,124,116)" fill-opacity="0.71"/>
 <polygon points="270.0,172.0 296.6,191.3 286.5,222.7 253.5,222.7 243.4,191.3" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="270.0,144.0 323.3,182.7 302.9,245.3 237.1,245.3 216.7,182.7" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="270.0,116.0 349.9,174.0 319.4,268.0 220.6,268.0 190.1,174.0" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
@@ -1609,11 +1625,11 @@
 <polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
-<polygon points="150,140 150.0,68.0 218.5,117.7" fill="rgb(255,188,6)" fill-opacity="0.58"/>
-<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(255,188,6)" fill-opacity="0.85"/>
-<polygon points="150,140 182.9,185.3 117.1,185.3" fill="rgb(255,188,6)" fill-opacity="0.42"/>
-<polygon points="150,140 125.3,174.0 110.1,127.0" fill="rgb(255,188,6)" fill-opacity="0.30"/>
-<polygon points="150,140 69.7,113.9 150.0,55.6" fill="rgb(255,188,6)" fill-opacity="0.71"/>
+<polygon points="150,140 150.0,68.0 218.5,117.7" fill="rgb(15,124,116)" fill-opacity="0.58"/>
+<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(15,124,116)" fill-opacity="0.85"/>
+<polygon points="150,140 182.9,185.3 117.1,185.3" fill="rgb(15,124,116)" fill-opacity="0.42"/>
+<polygon points="150,140 125.3,174.0 110.1,127.0" fill="rgb(15,124,116)" fill-opacity="0.30"/>
+<polygon points="150,140 69.7,113.9 150.0,55.6" fill="rgb(15,124,116)" fill-opacity="0.71"/>
 <polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
@@ -1672,7 +1688,7 @@
         </section>
 
         <!-- FICHA 03: BANREGIO -->
-        <section id="ficha-banregio" class="card-presentation ficha" style="--bank:#0f9d8f">
+        <section id="ficha-banregio" class="card-presentation ficha" style="--bank:#f08a24">
             <div class="card-header">
                 <div class="card-title-group">
                     <span class="title-accent-bar"></span>
@@ -1693,7 +1709,7 @@
                     </div>
                 </div>
                 <div class="ficha-radar">
-                    <div class="ficha-radar-title"><span class="legend-swatch" style="background-color:#0f9d8f;"></span>Perfil de costos de la cotización</div>
+                    <div class="ficha-radar-title"><span class="legend-swatch" style="background-color:#f08a24;"></span>Perfil de costos de la cotización</div>
                     <div class="ficha-radar-sub">Montos en MXN antes de IVA (1,000 = 1 MIL) · el borde de cada rubro es la cotización más cara; entre más cerca del centro, más barata</div>
                     <div class="chart-desk">
 <svg viewBox="0 0 540 400" role="img" aria-label="Diagrama radial de Banregio Grupo Financiero">
@@ -1701,11 +1717,11 @@
 <polygon points="270.0,172.0 296.6,191.3 286.5,222.7 253.5,222.7 243.4,191.3" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="270.0,144.0 323.3,182.7 302.9,245.3 237.1,245.3 216.7,182.7" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="270.0,116.0 349.9,174.0 319.4,268.0 220.6,268.0 190.1,174.0" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
-<polygon points="270,200 270.0,120.0 346.1,175.3" fill="rgb(15,157,143)" fill-opacity="0.67"/>
-<polygon points="270,200 363.2,169.7 327.6,279.3" fill="rgb(15,157,143)" fill-opacity="0.85"/>
-<polygon points="270,200 335.8,290.6 204.2,290.6" fill="rgb(15,157,143)" fill-opacity="1.00"/>
-<polygon points="270,200 204.2,290.6 163.5,165.4" fill="rgb(15,157,143)" fill-opacity="1.00"/>
-<polygon points="270,200 163.5,165.4 270.0,88.0" fill="rgb(15,157,143)" fill-opacity="1.00"/>
+<polygon points="270,200 270.0,120.0 346.1,175.3" fill="rgb(240,138,36)" fill-opacity="0.67"/>
+<polygon points="270,200 363.2,169.7 327.6,279.3" fill="rgb(240,138,36)" fill-opacity="0.85"/>
+<polygon points="270,200 335.8,290.6 204.2,290.6" fill="rgb(240,138,36)" fill-opacity="1.00"/>
+<polygon points="270,200 204.2,290.6 163.5,165.4" fill="rgb(240,138,36)" fill-opacity="1.00"/>
+<polygon points="270,200 163.5,165.4 270.0,88.0" fill="rgb(240,138,36)" fill-opacity="1.00"/>
 <polygon points="270.0,172.0 296.6,191.3 286.5,222.7 253.5,222.7 243.4,191.3" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="270.0,144.0 323.3,182.7 302.9,245.3 237.1,245.3 216.7,182.7" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="270.0,116.0 349.9,174.0 319.4,268.0 220.6,268.0 190.1,174.0" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
@@ -1733,11 +1749,11 @@
 <polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
-<polygon points="150,140 150.0,60.0 226.1,115.3" fill="rgb(15,157,143)" fill-opacity="0.67"/>
-<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(15,157,143)" fill-opacity="0.85"/>
-<polygon points="150,140 215.8,230.6 84.2,230.6" fill="rgb(15,157,143)" fill-opacity="1.00"/>
-<polygon points="150,140 84.2,230.6 43.5,105.4" fill="rgb(15,157,143)" fill-opacity="1.00"/>
-<polygon points="150,140 43.5,105.4 150.0,28.0" fill="rgb(15,157,143)" fill-opacity="1.00"/>
+<polygon points="150,140 150.0,60.0 226.1,115.3" fill="rgb(240,138,36)" fill-opacity="0.67"/>
+<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(240,138,36)" fill-opacity="0.85"/>
+<polygon points="150,140 215.8,230.6 84.2,230.6" fill="rgb(240,138,36)" fill-opacity="1.00"/>
+<polygon points="150,140 84.2,230.6 43.5,105.4" fill="rgb(240,138,36)" fill-opacity="1.00"/>
+<polygon points="150,140 43.5,105.4 150.0,28.0" fill="rgb(240,138,36)" fill-opacity="1.00"/>
 <polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
@@ -1921,14 +1937,141 @@
                         </div>
         </section>
 
-        <!-- APARTADO 05: COMPARATIVA FINANCIERA -->
-        <section id="apartado-05" class="card-presentation">
+        <!-- FICHA 05: INVEX -->
+        <section id="ficha-invex" class="card-presentation ficha" style="--bank:#c4502a">
             <div class="card-header">
                 <div class="card-title-group">
                     <span class="title-accent-bar"></span>
-                    <h2 class="card-title">Comparativa Financiera de las Tres Cotizaciones</h2>
+                    <h2 class="card-title">Ficha de Cotización · Invex</h2>
                 </div>
                 <span class="section-tag">APARTADO 05</span>
+            </div>
+            <div class="ficha-top">
+                <div class="ficha-summary">
+                    <span class="badge-id">Opción 04 · Menor costo por acto</span>
+                    <h3 class="ficha-name">Banco INVEX, S.A. (INVEX Grupo Financiero)</h3>
+                    <p class="ficha-intro">Propuesta para Fideicomiso de Administración y Desarrollo Inmobiliario, sujeta a aprobación de su Comité Fiduciario. Tiene los aranceles por acto más bajos y la calificación fiduciaria más alta de Fitch, pero la vigencia más corta y una transmisión de $3,500 por unidad.</p>
+                    <div class="ficha-facts">
+<div class="ficha-fact"><span class="ficha-fact-label">Fecha de cotización</span><span class="ficha-fact-value">3 de diciembre de 2026</span></div>
+<div class="ficha-fact"><span class="ficha-fact-label">Vigencia</span><span class="ficha-fact-value">15 días naturales · vence 18 dic 2026</span></div>
+<div class="ficha-fact"><span class="ficha-fact-label">Desembolso inicial (año 1)</span><span class="ficha-fact-value">$190 MIL + IVA</span></div>
+<div class="ficha-fact"><span class="ficha-fact-label">Costo proyectado a 3 años</span><span class="ficha-fact-value">$745.5 MIL + IVA</span></div>
+                    </div>
+                </div>
+                <div class="ficha-radar">
+                    <div class="ficha-radar-title"><span class="legend-swatch" style="background-color:#c4502a;"></span>Perfil de costos de la cotización</div>
+                    <div class="ficha-radar-sub">Montos en MXN antes de IVA (1,000 = 1 MIL) · el borde de cada rubro es la cotización más cara; entre más cerca del centro, más barata</div>
+                    <div class="chart-desk">
+<svg viewBox="0 0 540 400" role="img" aria-label="Diagrama radial de Banco INVEX, INVEX Grupo Financiero">
+<polygon points="270.0,88.0 376.5,165.4 335.8,290.6 204.2,290.6 163.5,165.4" fill="#ffffff" stroke="#e2e6ea" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="270.0,172.0 296.6,191.3 286.5,222.7 253.5,222.7 243.4,191.3" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,144.0 323.3,182.7 302.9,245.3 237.1,245.3 216.7,182.7" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,116.0 349.9,174.0 319.4,268.0 220.6,268.0 190.1,174.0" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270,200 270.0,120.0 346.1,175.3" fill="rgb(196,80,42)" fill-opacity="0.67"/>
+<polygon points="270,200 363.2,169.7 327.6,279.3" fill="rgb(196,80,42)" fill-opacity="0.85"/>
+<polygon points="270,200 316.1,263.4 223.9,263.4" fill="rgb(196,80,42)" fill-opacity="0.65"/>
+<polygon points="270,200 253.5,222.7 243.4,191.3" fill="rgb(196,80,42)" fill-opacity="0.30"/>
+<polygon points="270,200 180.3,170.9 270.0,105.7" fill="rgb(196,80,42)" fill-opacity="0.82"/>
+<polygon points="270.0,172.0 296.6,191.3 286.5,222.7 253.5,222.7 243.4,191.3" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,144.0 323.3,182.7 302.9,245.3 237.1,245.3 216.7,182.7" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="270.0,116.0 349.9,174.0 319.4,268.0 220.6,268.0 190.1,174.0" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<line x1="270" y1="200" x2="270.0" y2="88.0" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="376.5" y2="165.4" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="335.8" y2="290.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="204.2" y2="290.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="270" y1="200" x2="163.5" y2="165.4" stroke="#ffffff" stroke-width="2"/>
+<g font-family="Inter, sans-serif">
+<text x="348.8" y="79.6" text-anchor="start" font-size="17" fill="#5a6275">Aceptación</text>
+<text x="348.8" y="101.6" text-anchor="start" font-size="19" font-weight="800" fill="#262a36">$50 MIL</text>
+<text x="397.4" y="241.4" text-anchor="start" font-size="17" fill="#5a6275">Admin. Anual</text>
+<text x="397.4" y="263.4" text-anchor="start" font-size="19" font-weight="800" fill="#262a36">$140 MIL</text>
+<text x="270.0" y="334.0" text-anchor="middle" font-size="17" fill="#5a6275">Transmisión x Unidad</text>
+<text x="270.0" y="356.0" text-anchor="middle" font-size="19" font-weight="800" fill="#262a36">$3.5 MIL c/u</text>
+<text x="142.6" y="241.4" text-anchor="end" font-size="17" fill="#5a6275">Modificaciones</text>
+<text x="142.6" y="263.4" text-anchor="end" font-size="19" font-weight="800" fill="#262a36">$5 MIL</text>
+<text x="191.2" y="79.6" text-anchor="end" font-size="17" fill="#5a6275">Costo Total 3 Años</text>
+<text x="191.2" y="101.6" text-anchor="end" font-size="19" font-weight="800" fill="#262a36">$745.5 MIL</text>
+</g></svg>
+                    </div>
+                    <div class="chart-mob">
+<svg viewBox="0 0 300 290" role="img" aria-label="Diagrama radial de Banco INVEX, INVEX Grupo Financiero">
+<polygon points="150.0,28.0 256.5,105.4 215.8,230.6 84.2,230.6 43.5,105.4" fill="#ffffff" stroke="#e2e6ea" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#c3c9d2" stroke-opacity="1" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150,140 150.0,60.0 226.1,115.3" fill="rgb(196,80,42)" fill-opacity="0.67"/>
+<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(196,80,42)" fill-opacity="0.85"/>
+<polygon points="150,140 196.1,203.4 103.9,203.4" fill="rgb(196,80,42)" fill-opacity="0.65"/>
+<polygon points="150,140 133.5,162.7 123.4,131.3" fill="rgb(196,80,42)" fill-opacity="0.30"/>
+<polygon points="150,140 60.3,110.9 150.0,45.7" fill="rgb(196,80,42)" fill-opacity="0.82"/>
+<polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<line x1="150" y1="140" x2="150.0" y2="28.0" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="256.5" y2="105.4" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="215.8" y2="230.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="84.2" y2="230.6" stroke="#ffffff" stroke-width="2"/>
+<line x1="150" y1="140" x2="43.5" y2="105.4" stroke="#ffffff" stroke-width="2"/>
+<circle cx="225.8" cy="35.6" r="11" fill="#262a36"/>
+<text x="225.8" y="40.4" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">1</text>
+<circle cx="272.7" cy="179.9" r="11" fill="#262a36"/>
+<text x="272.7" y="184.7" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">2</text>
+<circle cx="150.0" cy="269.0" r="11" fill="#262a36"/>
+<text x="150.0" y="273.8" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">3</text>
+<circle cx="27.3" cy="179.9" r="11" fill="#262a36"/>
+<text x="27.3" y="184.7" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">4</text>
+<circle cx="74.2" cy="35.6" r="11" fill="#262a36"/>
+<text x="74.2" y="40.4" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">5</text>
+</svg>
+                    </div>
+<ol class="rubro-list chart-mob">
+<li><span class="rubro-n">1</span><span class="rubro-name">Aceptación</span><strong>$50 MIL</strong></li>
+<li><span class="rubro-n">2</span><span class="rubro-name">Admin. Anual</span><strong>$140 MIL</strong></li>
+<li><span class="rubro-n">3</span><span class="rubro-name">Transmisión x Unidad</span><strong>$3.5 MIL c/u</strong></li>
+<li><span class="rubro-n">4</span><span class="rubro-name">Modificaciones</span><strong>$5 MIL</strong></li>
+<li><span class="rubro-n">5</span><span class="rubro-name">Costo Total 3 Años</span><strong>$745.5 MIL</strong></li>
+</ol>
+                </div>
+            </div>
+            <div class="ficha-detail-label">Detalle de la propuesta</div>
+            <div class="subcards-grid">
+                            <div class="subcard subcard-full">
+                                <div class="subcard-label">Asignación Principal y Fines del Fideicomiso</div>
+                                <div class="subcard-value">
+                                    <strong>Fideicomiso de Administración y Desarrollo Inmobiliario sobre el inmueble en Tizapán El Alto, Jalisco.</strong> Fines: recibir el inmueble en propiedad fiduciaria; permitir al desarrollador construir por cuenta propia o de terceros; otorgar poderes para permisos, licencias y usos de suelo; fusionar, subdividir y formalizar el régimen en condominio; revertir las unidades privativas sin recibir recursos de las ventas, y extinguir el fideicomiso al cumplir sus fines. Sujeta a aprobación del Comité Fiduciario de INVEX.
+                                </div>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Estructura de Honorarios (Más IVA)</div>
+                                <ul class="subcard-list">
+                                    <li><strong>Aceptación del cargo fiduciario:</strong> $50,000.00 MXN (al aceptar la propuesta).</li>
+                                    <li><strong>Administración anual:</strong> $140,000.00 MXN (a la firma y en cada aniversario).</li>
+                                    <li><strong>Transmisión o reversión por unidad privativa:</strong> $3,500.00 MXN.</li>
+                                    <li><strong>Por instrumento público o privado:</strong> $2,500.00 MXN | <strong>Modificación al contrato:</strong> $5,000.00 MXN.</li>
+                                    <li><strong>Actos adicionales no contemplados:</strong> $2,500.00 MXN (según cada caso).</li>
+                                </ul>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Condicionantes y Vigencia</div>
+                                <ul class="subcard-list">
+                                    <li><strong>Vigencia de cotización:</strong> 15 días naturales desde el 3 de diciembre de 2026 (vence el 18 de diciembre de 2026).</li>
+                                    <li><strong>Actualización:</strong> Anual conforme a la variación de la UDI (Banco de México).</li>
+                                    <li><strong>Gastos:</strong> Bancarios, viáticos, notariales e impuestos con cargo al patrimonio fideicomitido o a los fideicomitentes.</li>
+                                    <li><strong>Calificación:</strong> TR1(mex) de Fitch Ratings, la más alta del mercado, desde 2005.</li>
+                                    <li><strong>Expediente:</strong> Documentación completa (Anexo A) antes de la formalización; de lo contrario puede reprogramarse o suspenderse.</li>
+                                </ul>
+                            </div>
+                        </div>
+        </section>
+
+        <!-- APARTADO 06: COMPARATIVA FINANCIERA -->
+        <section id="apartado-06" class="card-presentation">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <span class="title-accent-bar"></span>
+                    <h2 class="card-title">Comparativa Financiera de las Cuatro Cotizaciones</h2>
+                </div>
+                <span class="section-tag">APARTADO 06</span>
             </div>
             <p class="section-intro">
                 Proyección financiera homologada sobre un horizonte operativo estándar de <strong>3 años de vigencia del fideicomiso</strong> y la transmisión individual de las <strong>78 unidades resultantes</strong> (76 lotes habitacionales + 2 macrolotes comerciales), más constitución de régimen en condominio. Cifras expresadas en Pesos Mexicanos (MXN) antes de IVA.
@@ -1948,8 +2091,8 @@
                     <div class="fin-metric-sub">Incluye 78 transmisiones ($195k) + Condominio ($7.5k)</div>
                 </div>
                 <div class="fin-metric">
-                    <div class="fin-metric-label">Ahorro Neto vs Actinver / Banregio</div>
-                    <div class="fin-metric-amount">$92,500 - $217,500</div>
+                    <div class="fin-metric-label">Ahorro Neto vs Invex / Actinver / Banregio</div>
+                    <div class="fin-metric-amount">$78,000 - $217,500</div>
                     <div class="fin-metric-sub">Diferencial favorable en horizonte operativo de 3 años</div>
                 </div>
             </div>
@@ -1963,6 +2106,7 @@
                             <th>BIM (Banco Inmobiliario)</th>
                             <th>Banregio</th>
                             <th>Banco Actinver</th>
+                            <th>Banco Invex</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1971,106 +2115,122 @@
                             <td class="cell-best">$45,000.00 MXN</td>
                             <td>$50,000.00 MXN</td>
                             <td class="cell-warn">$70,000.00 MXN</td>
+                            <td>$50,000.00 MXN</td>
                         </tr>
                         <tr>
                             <td class="sticky-col">Administración Anual (Anticipada)</td>
                             <td class="cell-best">$140,000.00 MXN</td>
                             <td class="cell-best">$140,000.00 MXN</td>
                             <td class="cell-warn">$160,000.00 MXN</td>
+                            <td class="cell-best">$140,000.00 MXN</td>
                         </tr>
                         <tr>
                             <td class="sticky-col">Transmisión por Unidad (78 Unidades)</td>
                             <td class="cell-best">$2,500.00 c/u ($195,000)</td>
                             <td class="cell-warn">$5,000.00 c/u ($390,000)</td>
                             <td class="cell-best">$2,500.00 c/u ($195,000)</td>
+                            <td>$3,500.00 c/u ($273,000)</td>
                         </tr>
                         <tr>
                             <td class="sticky-col">Régimen de Propiedad en Condominio</td>
-                            <td class="cell-best">$7,500.00 MXN (Acto diverso)</td>
+                            <td>$7,500.00 MXN (Acto diverso)</td>
                             <td>$15,000.00 MXN</td>
                             <td>$15,000.00 MXN</td>
+                            <td class="cell-best">$2,500.00 MXN (Por instrumento)</td>
                         </tr>
                         <tr>
                             <td class="sticky-col">Convenios Modificatorios</td>
-                            <td class="cell-best">$7,500.00 MXN</td>
+                            <td>$7,500.00 MXN</td>
                             <td>$20,000.00 MXN</td>
                             <td>$20,000.00 MXN</td>
+                            <td class="cell-best">$5,000.00 MXN</td>
                         </tr>
                         <tr>
                             <td class="sticky-col">Otorgamiento de Poderes</td>
                             <td>$7,500.00 MXN</td>
-                            <td class="cell-best">$3,500.00 MXN</td>
+                            <td>$3,500.00 MXN</td>
                             <td>$5,000.00 MXN</td>
+                            <td class="cell-best">$2,500.00 MXN (Por instrumento)</td>
                         </tr>
                         <tr>
                             <td class="sticky-col">Otros Actos Jurídicos / Contratos</td>
                             <td>$7,500.00 MXN</td>
-                            <td class="cell-best">$5,000.00 MXN</td>
-                            <td class="cell-best">$5,000.00 MXN</td>
+                            <td>$5,000.00 MXN</td>
+                            <td>$5,000.00 MXN</td>
+                            <td class="cell-best">$2,500.00 MXN</td>
                         </tr>
                         <tr>
                             <td class="sticky-col">Convenio de Aportación Inmueble</td>
                             <td>Incluido en constitución</td>
                             <td>$10,000.00 MXN</td>
                             <td>Incluido en constitución</td>
+                            <td>Incluido en los fines</td>
                         </tr>
                         <tr>
                             <td class="sticky-col">Manejo de Cuentas y SPEI Nacional</td>
                             <td>Tarifas bancarias vigentes</td>
                             <td>No especificado</td>
                             <td class="cell-best">Sin comisión en Actinver</td>
+                            <td>Gastos bancarios con cargo al patrimonio</td>
                         </tr>
                         <tr>
                             <td class="sticky-col">Vigencia de la Cotización</td>
                             <td>30 días naturales</td>
                             <td>No especificada</td>
                             <td class="cell-best">60 días calendario</td>
+                            <td class="cell-warn">15 días naturales</td>
                         </tr>
                         <tr class="row-highlight">
                             <td class="sticky-col">Desembolso Inicial (Firma Año 1)</td>
                             <td>$185,000.00 MXN + IVA</td>
                             <td>$190,000.00 MXN + IVA</td>
                             <td>$230,000.00 MXN + IVA</td>
+                            <td>$190,000.00 MXN + IVA</td>
                         </tr>
                         <tr class="row-highlight">
                             <td class="sticky-col">Costo Acumulado Proyectado (3 Años*)</td>
                             <td>$667,500.00 MXN + IVA</td>
                             <td>$885,000.00 MXN + IVA</td>
                             <td>$760,000.00 MXN + IVA</td>
+                            <td>$745,500.00 MXN + IVA</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
             <p class="table-footnote">
-                *Nota de cálculo: El Costo Acumulado Proyectado a 3 años considera: (1) Aceptación + (3) Anualidades de administración + (78) Transmisiones de propiedad (76 lotes habitacionales y 2 macrolotes comerciales) + (1) Firma de régimen de propiedad en condominio. No incluye inflación anual (INPC), honorarios notariales, impuestos locales ni actos extraordinarios.
+                *Nota de cálculo: El Costo Acumulado Proyectado a 3 años considera: (1) Aceptación + (3) Anualidades de administración + (78) Transmisiones de propiedad (76 lotes habitacionales y 2 macrolotes comerciales) + (1) Firma de régimen de propiedad en condominio (en Invex, con el cargo por instrumento de $2,500). No incluye inflación anual (INPC), honorarios notariales, impuestos locales ni actos extraordinarios.
             </p>
         
         </section>
 
-        <!-- APARTADO 06: CONCLUSIONES -->
-        <section id="apartado-06" class="card-presentation conclusiones">
+        <!-- APARTADO 07: CONCLUSIONES -->
+        <section id="apartado-07" class="card-presentation conclusiones">
             <div class="card-header">
                 <div class="card-title-group">
                     <span class="title-accent-bar"></span>
                     <h2 class="card-title">Conclusiones y Recomendación</h2>
                 </div>
-                <span class="section-tag">APARTADO 06</span>
+                <span class="section-tag">APARTADO 07</span>
             </div>
             <p class="section-intro">
-                Los costos de las tres cotizaciones superpuestos en un solo diagrama, el hallazgo que define la decisión y la hoja de ruta recomendada para formalizar el fideicomiso.
+                Los costos de las cuatro cotizaciones superpuestos en un solo diagrama, el hallazgo que define la decisión y la hoja de ruta recomendada para formalizar el fideicomiso.
             </p>
             <div class="diag-layout">
                 <div>
                     <div class="verdict">
                         <div class="verdict-label">Recomendación</div>
                         <div class="verdict-title">Banco Inmobiliario Mexicano (BIM)</div>
-                        <p class="verdict-text">Menor costo proyectado a 3 años (<strong>$667.5 MIL + IVA</strong>, frente a $760 MIL de Actinver y $885 MIL de Banregio) y alcance contractual explícito para créditos puente y reversión. Su vigencia es la más corta: vence el <strong>20 de diciembre de 2026</strong>.</p>
+                        <p class="verdict-text">Menor costo proyectado a 3 años (<strong>$667.5 MIL + IVA</strong>, frente a $745.5 MIL de Invex, $760 MIL de Actinver y $885 MIL de Banregio) y alcance contractual explícito para créditos puente y reversión. Su cotización vence el <strong>20 de diciembre de 2026</strong>.</p>
                     </div>
                     <div class="critical-note">
                         <div class="critical-note-title">Nota de Análisis Técnico Crítico</div>
                         <p class="critical-note-text">
-                            El factor determinante de eficiencia financiera en un desarrollo de <strong>78 unidades privativas</strong> no es la anualidad fija, sino el arancel unitario por escrituración de salida. Banregio duplica el costo por transmisión ($5,000 MXN vs $2,500 MXN en BIM y Actinver), generando un sobrecosto directo de <strong>$195,000.00 MXN + IVA</strong> únicamente en la etapa de escrituración a compradores finales. Adicionalmente, BIM detalla explícitamente los fines de garantía para créditos puente y reversión, reduciendo fricciones en la redacción contractual.
+                            El factor determinante de eficiencia financiera en un desarrollo de <strong>78 unidades privativas</strong> no es la anualidad fija, sino el arancel unitario por escrituración de salida. Banregio duplica el costo por transmisión ($5,000 MXN vs $2,500 MXN en BIM y Actinver), generando un sobrecosto directo de <strong>$195,000.00 MXN + IVA</strong> únicamente en la etapa de escrituración a compradores finales. Invex cobra $3,500 MXN por unidad: <strong>$78,000.00 MXN + IVA</strong> más que BIM en las 78 transmisiones, diferencia que sus aranceles por acto más bajos no alcanzan a compensar. Adicionalmente, BIM detalla explícitamente los fines de garantía para créditos puente y reversión, reduciendo fricciones en la redacción contractual.
                         </p>
+                    </div>
+                    <div class="critical-note verdict-caveat">
+                        <div class="critical-note-title">Segunda opción: Invex</div>
+                        <p class="critical-note-text">Con <strong>$745.5 MIL + IVA</strong> a 3 años, Invex desplaza a Actinver como segunda opción por $14,500 MXN. Ofrece los aranceles por acto más bajos (modificaciones $5,000 y actos adicionales $2,500), la calificación TR1(mex) de Fitch y la reversión de unidades entre sus fines. Su principal desventaja es la vigencia, la más corta de las cuatro: vence el <strong>18 de diciembre de 2026</strong>.</p>
                     </div>
                     <div class="critical-note verdict-caveat">
                         <div class="critical-note-title">Antes de decidir</div>
@@ -2079,62 +2239,74 @@
                 </div>
                 <div class="radar-box">
                     <div class="radar-title">Comparativo de Costos por Rubro</div>
-                    <div class="radar-subtitle">Superposición de las tres cotizaciones · montos en MXN antes de IVA (1,000 = 1 MIL)</div>
+                    <div class="radar-subtitle">Superposición de las cuatro cotizaciones · montos en MXN antes de IVA (1,000 = 1 MIL)</div>
                     <div class="radar-legend">
-<span class="legend-item"><span class="legend-swatch" style="background-color:#Ffbc06;border:1px solid #262a36;"></span>BIM · $667.5 MIL</span>
+<span class="legend-item"><span class="legend-swatch" style="background-color:#0f7c74;"></span>BIM · $667.5 MIL</span>
 <span class="legend-item"><span class="legend-swatch" style="background-color:#262a36;"></span>Actinver · $760 MIL</span>
-<span class="legend-item"><span class="legend-swatch" style="background-color:#0f9d8f;"></span>Banregio · $885 MIL</span>
+<span class="legend-item"><span class="legend-swatch" style="background-color:#f08a24;"></span>Banregio · $885 MIL</span>
+<span class="legend-item"><span class="legend-swatch" style="background-color:#c4502a;"></span>Invex · $745.5 MIL</span>
                     </div>
                     <div class="radar-svg-wrap chart-desk">
-<svg viewBox="0 0 560 450" role="img" aria-label="Diagrama radial superpuesto de BIM, Actinver y Banregio">
-<polygon points="280.0,107.0 392.2,188.5 349.4,320.5 210.6,320.5 167.8,188.5" fill="#ffffff" stroke="#e2e6ea" stroke-width="2.5" stroke-linejoin="round"/>
-<line x1="280" y1="225" x2="280.0" y2="107.0" stroke="#e2e6ea" stroke-width="1.2"/>
-<line x1="280" y1="225" x2="392.2" y2="188.5" stroke="#e2e6ea" stroke-width="1.2"/>
-<line x1="280" y1="225" x2="349.4" y2="320.5" stroke="#e2e6ea" stroke-width="1.2"/>
-<line x1="280" y1="225" x2="210.6" y2="320.5" stroke="#e2e6ea" stroke-width="1.2"/>
-<line x1="280" y1="225" x2="167.8" y2="188.5" stroke="#e2e6ea" stroke-width="1.2"/>
-<polygon points="280,225 280.0,140.7 360.1,199.0" fill="rgb(15,157,143)" fill-opacity="0.24"/>
-<polygon points="280,225 378.2,193.1 340.7,308.5" fill="rgb(15,157,143)" fill-opacity="0.24"/>
-<polygon points="280,225 349.4,320.5 210.6,320.5" fill="rgb(15,157,143)" fill-opacity="0.24"/>
-<polygon points="280,225 210.6,320.5 167.8,188.5" fill="rgb(15,157,143)" fill-opacity="0.24"/>
-<polygon points="280,225 167.8,188.5 280.0,107.0" fill="rgb(15,157,143)" fill-opacity="0.24"/>
-<polygon points="280,225 280.0,107.0 392.2,188.5" fill="rgb(38,42,54)" fill-opacity="0.14"/>
-<polygon points="280,225 392.2,188.5 349.4,320.5" fill="rgb(38,42,54)" fill-opacity="0.14"/>
-<polygon points="280,225 314.7,272.7 245.3,272.7" fill="rgb(38,42,54)" fill-opacity="0.14"/>
-<polygon points="280,225 210.6,320.5 167.8,188.5" fill="rgb(38,42,54)" fill-opacity="0.14"/>
-<polygon points="280,225 183.6,193.7 280.0,123.6" fill="rgb(38,42,54)" fill-opacity="0.14"/>
-<polygon points="280,225 280.0,149.1 352.2,201.6" fill="rgb(255,188,6)" fill-opacity="0.32"/>
-<polygon points="280,225 378.2,193.1 340.7,308.5" fill="rgb(255,188,6)" fill-opacity="0.32"/>
-<polygon points="280,225 314.7,272.7 245.3,272.7" fill="rgb(255,188,6)" fill-opacity="0.32"/>
-<polygon points="280,225 254.0,260.8 237.9,211.3" fill="rgb(255,188,6)" fill-opacity="0.32"/>
-<polygon points="280,225 195.4,197.5 280.0,136.0" fill="rgb(255,188,6)" fill-opacity="0.32"/>
-<polygon points="280.0,195.5 308.1,215.9 297.3,248.9 262.7,248.9 251.9,215.9" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
-<polygon points="280.0,166.0 336.1,206.8 314.7,272.7 245.3,272.7 223.9,206.8" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
-<polygon points="280.0,136.5 364.2,197.7 332.0,296.6 228.0,296.6 195.8,197.7" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
-<path d="M280.0,140.7 L360.1,199.0 L378.2,193.1 L340.7,308.5 L349.4,320.5 L210.6,320.5 L210.6,320.5 L167.8,188.5 L167.8,188.5 L280.0,107.0 Z" fill="none" stroke="#0b7f74" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 3"/>
-<path d="M280.0,107.0 L392.2,188.5 L392.2,188.5 L349.4,320.5 L314.7,272.7 L245.3,272.7 L210.6,320.5 L167.8,188.5 L183.6,193.7 L280.0,123.6 Z" fill="none" stroke="#262a36" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M280.0,149.1 L352.2,201.6 L378.2,193.1 L340.7,308.5 L314.7,272.7 L245.3,272.7 L254.0,260.8 L237.9,211.3 L195.4,197.5 L280.0,136.0 Z" fill="none" stroke="#d99f00" stroke-width="2.4" stroke-linejoin="round"/>
+<svg viewBox="0 0 560 490" role="img" aria-label="Diagrama radial superpuesto de BIM, Actinver y Banregio">
+<polygon points="280.0,127.0 392.2,208.5 349.4,340.5 210.6,340.5 167.8,208.5" fill="#ffffff" stroke="#e2e6ea" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="280" y1="245" x2="280.0" y2="127.0" stroke="#e2e6ea" stroke-width="1.2"/>
+<line x1="280" y1="245" x2="392.2" y2="208.5" stroke="#e2e6ea" stroke-width="1.2"/>
+<line x1="280" y1="245" x2="349.4" y2="340.5" stroke="#e2e6ea" stroke-width="1.2"/>
+<line x1="280" y1="245" x2="210.6" y2="340.5" stroke="#e2e6ea" stroke-width="1.2"/>
+<line x1="280" y1="245" x2="167.8" y2="208.5" stroke="#e2e6ea" stroke-width="1.2"/>
+<polygon points="280,245 280.0,160.7 360.1,219.0" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon points="280,245 378.2,213.1 340.7,328.5" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon points="280,245 349.4,340.5 210.6,340.5" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon points="280,245 210.6,340.5 167.8,208.5" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon points="280,245 167.8,208.5 280.0,127.0" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon points="280,245 280.0,127.0 392.2,208.5" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="280,245 392.2,208.5 349.4,340.5" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="280,245 314.7,292.7 245.3,292.7" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="280,245 210.6,340.5 167.8,208.5" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="280,245 183.6,213.7 280.0,143.6" fill="rgb(38,42,54)" fill-opacity="0.14"/>
+<polygon points="280,245 280.0,160.7 360.1,219.0" fill="rgb(196,80,42)" fill-opacity="0.22"/>
+<polygon points="280,245 378.2,213.1 340.7,328.5" fill="rgb(196,80,42)" fill-opacity="0.22"/>
+<polygon points="280,245 328.6,311.8 231.4,311.8" fill="rgb(196,80,42)" fill-opacity="0.22"/>
+<polygon points="280,245 262.7,268.9 251.9,235.9" fill="rgb(196,80,42)" fill-opacity="0.22"/>
+<polygon points="280,245 185.5,214.3 280.0,145.6" fill="rgb(196,80,42)" fill-opacity="0.22"/>
+<polygon points="280,245 280.0,169.1 352.2,221.6" fill="rgb(15,124,116)" fill-opacity="0.32"/>
+<polygon points="280,245 378.2,213.1 340.7,328.5" fill="rgb(15,124,116)" fill-opacity="0.32"/>
+<polygon points="280,245 314.7,292.7 245.3,292.7" fill="rgb(15,124,116)" fill-opacity="0.32"/>
+<polygon points="280,245 254.0,280.8 237.9,231.3" fill="rgb(15,124,116)" fill-opacity="0.32"/>
+<polygon points="280,245 195.4,217.5 280.0,156.0" fill="rgb(15,124,116)" fill-opacity="0.32"/>
+<polygon points="280.0,215.5 308.1,235.9 297.3,268.9 262.7,268.9 251.9,235.9" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="280.0,186.0 336.1,226.8 314.7,292.7 245.3,292.7 223.9,226.8" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polygon points="280.0,156.5 364.2,217.7 332.0,316.6 228.0,316.6 195.8,217.7" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<path d="M280.0,160.7 L360.1,219.0 L378.2,213.1 L340.7,328.5 L349.4,340.5 L210.6,340.5 L210.6,340.5 L167.8,208.5 L167.8,208.5 L280.0,127.0 Z" fill="none" stroke="#c96c10" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<path d="M280.0,127.0 L392.2,208.5 L392.2,208.5 L349.4,340.5 L314.7,292.7 L245.3,292.7 L210.6,340.5 L167.8,208.5 L183.6,213.7 L280.0,143.6 Z" fill="none" stroke="#262a36" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M280.0,160.7 L360.1,219.0 L378.2,213.1 L340.7,328.5 L328.6,311.8 L231.4,311.8 L262.7,268.9 L251.9,235.9 L185.5,214.3 L280.0,145.6 Z" fill="none" stroke="#a03d1d" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<path d="M280.0,169.1 L352.2,221.6 L378.2,213.1 L340.7,328.5 L314.7,292.7 L245.3,292.7 L254.0,280.8 L237.9,231.3 L195.4,217.5 L280.0,156.0 Z" fill="none" stroke="#0b625c" stroke-width="2.4" stroke-linejoin="round"/>
 <g font-family="Inter, sans-serif">
-<text x="361.1" y="69.4" text-anchor="start" font-size="13" font-weight="800" fill="#262a36">Aceptación</text>
-<text x="361.1" y="85.4" text-anchor="start" font-size="11.5" font-weight="700" fill="#a87b00">BIM $45 MIL</text>
-<text x="361.1" y="99.4" text-anchor="start" font-size="11.5" font-weight="700" fill="#262a36">Actinver $70 MIL</text>
-<text x="361.1" y="113.4" text-anchor="start" font-size="11.5" font-weight="700" fill="#0b7f74">Banregio $50 MIL</text>
-<text x="411.2" y="267.6" text-anchor="start" font-size="13" font-weight="800" fill="#262a36">Admin. Anual</text>
-<text x="411.2" y="283.6" text-anchor="start" font-size="11.5" font-weight="700" fill="#a87b00">BIM $140 MIL</text>
-<text x="411.2" y="297.6" text-anchor="start" font-size="11.5" font-weight="700" fill="#262a36">Actinver $160 MIL</text>
-<text x="411.2" y="311.6" text-anchor="start" font-size="11.5" font-weight="700" fill="#0b7f74">Banregio $140 MIL</text>
-<text x="280.0" y="363.0" text-anchor="middle" font-size="13" font-weight="800" fill="#262a36">Transmisión x Unidad</text>
-<text x="280.0" y="379.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a87b00">BIM $2.5 MIL c/u</text>
-<text x="280.0" y="393.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#262a36">Actinver $2.5 MIL c/u</text>
-<text x="280.0" y="407.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b7f74">Banregio $5 MIL c/u</text>
-<text x="148.8" y="267.6" text-anchor="end" font-size="13" font-weight="800" fill="#262a36">Modificaciones</text>
-<text x="148.8" y="283.6" text-anchor="end" font-size="11.5" font-weight="700" fill="#a87b00">BIM $7.5 MIL</text>
-<text x="148.8" y="297.6" text-anchor="end" font-size="11.5" font-weight="700" fill="#262a36">Actinver $20 MIL</text>
-<text x="148.8" y="311.6" text-anchor="end" font-size="11.5" font-weight="700" fill="#0b7f74">Banregio $20 MIL</text>
-<text x="198.9" y="69.4" text-anchor="end" font-size="13" font-weight="800" fill="#262a36">Costo Total 3 Años</text>
-<text x="198.9" y="85.4" text-anchor="end" font-size="11.5" font-weight="700" fill="#a87b00">BIM $667.5 MIL</text>
-<text x="198.9" y="99.4" text-anchor="end" font-size="11.5" font-weight="700" fill="#262a36">Actinver $760 MIL</text>
-<text x="198.9" y="113.4" text-anchor="end" font-size="11.5" font-weight="700" fill="#0b7f74">Banregio $885 MIL</text>
+<text x="361.1" y="75.4" text-anchor="start" font-size="13" font-weight="800" fill="#262a36">Aceptación</text>
+<text x="361.1" y="91.4" text-anchor="start" font-size="11.5" font-weight="700" fill="#0b625c">BIM $45 MIL</text>
+<text x="361.1" y="105.4" text-anchor="start" font-size="11.5" font-weight="700" fill="#262a36">Actinver $70 MIL</text>
+<text x="361.1" y="119.4" text-anchor="start" font-size="11.5" font-weight="700" fill="#b85f0c">Banregio $50 MIL</text>
+<text x="361.1" y="133.4" text-anchor="start" font-size="11.5" font-weight="700" fill="#a03d1d">Invex $50 MIL</text>
+<text x="411.2" y="287.6" text-anchor="start" font-size="13" font-weight="800" fill="#262a36">Admin. Anual</text>
+<text x="411.2" y="303.6" text-anchor="start" font-size="11.5" font-weight="700" fill="#0b625c">BIM $140 MIL</text>
+<text x="411.2" y="317.6" text-anchor="start" font-size="11.5" font-weight="700" fill="#262a36">Actinver $160 MIL</text>
+<text x="411.2" y="331.6" text-anchor="start" font-size="11.5" font-weight="700" fill="#b85f0c">Banregio $140 MIL</text>
+<text x="411.2" y="345.6" text-anchor="start" font-size="11.5" font-weight="700" fill="#a03d1d">Invex $140 MIL</text>
+<text x="280.0" y="383.0" text-anchor="middle" font-size="13" font-weight="800" fill="#262a36">Transmisión x Unidad</text>
+<text x="280.0" y="399.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b625c">BIM $2.5 MIL c/u</text>
+<text x="280.0" y="413.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#262a36">Actinver $2.5 MIL c/u</text>
+<text x="280.0" y="427.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b85f0c">Banregio $5 MIL c/u</text>
+<text x="280.0" y="441.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a03d1d">Invex $3.5 MIL c/u</text>
+<text x="148.8" y="287.6" text-anchor="end" font-size="13" font-weight="800" fill="#262a36">Modificaciones</text>
+<text x="148.8" y="303.6" text-anchor="end" font-size="11.5" font-weight="700" fill="#0b625c">BIM $7.5 MIL</text>
+<text x="148.8" y="317.6" text-anchor="end" font-size="11.5" font-weight="700" fill="#262a36">Actinver $20 MIL</text>
+<text x="148.8" y="331.6" text-anchor="end" font-size="11.5" font-weight="700" fill="#b85f0c">Banregio $20 MIL</text>
+<text x="148.8" y="345.6" text-anchor="end" font-size="11.5" font-weight="700" fill="#a03d1d">Invex $5 MIL</text>
+<text x="198.9" y="75.4" text-anchor="end" font-size="13" font-weight="800" fill="#262a36">Costo Total 3 Años</text>
+<text x="198.9" y="91.4" text-anchor="end" font-size="11.5" font-weight="700" fill="#0b625c">BIM $667.5 MIL</text>
+<text x="198.9" y="105.4" text-anchor="end" font-size="11.5" font-weight="700" fill="#262a36">Actinver $760 MIL</text>
+<text x="198.9" y="119.4" text-anchor="end" font-size="11.5" font-weight="700" fill="#b85f0c">Banregio $885 MIL</text>
+<text x="198.9" y="133.4" text-anchor="end" font-size="11.5" font-weight="700" fill="#a03d1d">Invex $745.5 MIL</text>
 </g></svg>
                     </div>
                     <div class="radar-svg-wrap chart-mob">
@@ -2145,27 +2317,33 @@
 <line x1="150" y1="140" x2="215.8" y2="230.6" stroke="#e2e6ea" stroke-width="1.2"/>
 <line x1="150" y1="140" x2="84.2" y2="230.6" stroke="#e2e6ea" stroke-width="1.2"/>
 <line x1="150" y1="140" x2="43.5" y2="105.4" stroke="#e2e6ea" stroke-width="1.2"/>
-<polygon points="150,140 150.0,60.0 226.1,115.3" fill="rgb(15,157,143)" fill-opacity="0.24"/>
-<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(15,157,143)" fill-opacity="0.24"/>
-<polygon points="150,140 215.8,230.6 84.2,230.6" fill="rgb(15,157,143)" fill-opacity="0.24"/>
-<polygon points="150,140 84.2,230.6 43.5,105.4" fill="rgb(15,157,143)" fill-opacity="0.24"/>
-<polygon points="150,140 43.5,105.4 150.0,28.0" fill="rgb(15,157,143)" fill-opacity="0.24"/>
+<polygon points="150,140 150.0,60.0 226.1,115.3" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon points="150,140 215.8,230.6 84.2,230.6" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon points="150,140 84.2,230.6 43.5,105.4" fill="rgb(240,138,36)" fill-opacity="0.24"/>
+<polygon points="150,140 43.5,105.4 150.0,28.0" fill="rgb(240,138,36)" fill-opacity="0.24"/>
 <polygon points="150,140 150.0,28.0 256.5,105.4" fill="rgb(38,42,54)" fill-opacity="0.14"/>
 <polygon points="150,140 256.5,105.4 215.8,230.6" fill="rgb(38,42,54)" fill-opacity="0.14"/>
 <polygon points="150,140 182.9,185.3 117.1,185.3" fill="rgb(38,42,54)" fill-opacity="0.14"/>
 <polygon points="150,140 84.2,230.6 43.5,105.4" fill="rgb(38,42,54)" fill-opacity="0.14"/>
 <polygon points="150,140 58.5,110.3 150.0,43.8" fill="rgb(38,42,54)" fill-opacity="0.14"/>
-<polygon points="150,140 150.0,68.0 218.5,117.7" fill="rgb(255,188,6)" fill-opacity="0.32"/>
-<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(255,188,6)" fill-opacity="0.32"/>
-<polygon points="150,140 182.9,185.3 117.1,185.3" fill="rgb(255,188,6)" fill-opacity="0.32"/>
-<polygon points="150,140 125.3,174.0 110.1,127.0" fill="rgb(255,188,6)" fill-opacity="0.32"/>
-<polygon points="150,140 69.7,113.9 150.0,55.6" fill="rgb(255,188,6)" fill-opacity="0.32"/>
+<polygon points="150,140 150.0,60.0 226.1,115.3" fill="rgb(196,80,42)" fill-opacity="0.22"/>
+<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(196,80,42)" fill-opacity="0.22"/>
+<polygon points="150,140 196.1,203.4 103.9,203.4" fill="rgb(196,80,42)" fill-opacity="0.22"/>
+<polygon points="150,140 133.5,162.7 123.4,131.3" fill="rgb(196,80,42)" fill-opacity="0.22"/>
+<polygon points="150,140 60.3,110.9 150.0,45.7" fill="rgb(196,80,42)" fill-opacity="0.22"/>
+<polygon points="150,140 150.0,68.0 218.5,117.7" fill="rgb(15,124,116)" fill-opacity="0.32"/>
+<polygon points="150,140 243.2,109.7 207.6,219.3" fill="rgb(15,124,116)" fill-opacity="0.32"/>
+<polygon points="150,140 182.9,185.3 117.1,185.3" fill="rgb(15,124,116)" fill-opacity="0.32"/>
+<polygon points="150,140 125.3,174.0 110.1,127.0" fill="rgb(15,124,116)" fill-opacity="0.32"/>
+<polygon points="150,140 69.7,113.9 150.0,55.6" fill="rgb(15,124,116)" fill-opacity="0.32"/>
 <polygon points="150.0,112.0 176.6,131.3 166.5,162.7 133.5,162.7 123.4,131.3" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="150.0,84.0 203.3,122.7 182.9,185.3 117.1,185.3 96.7,122.7" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
 <polygon points="150.0,56.0 229.9,114.0 199.4,208.0 100.6,208.0 70.1,114.0" fill="none" stroke="#262a36" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 4" stroke-linejoin="round"/>
-<path d="M150.0,60.0 L226.1,115.3 L243.2,109.7 L207.6,219.3 L215.8,230.6 L84.2,230.6 L84.2,230.6 L43.5,105.4 L43.5,105.4 L150.0,28.0 Z" fill="none" stroke="#0b7f74" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<path d="M150.0,60.0 L226.1,115.3 L243.2,109.7 L207.6,219.3 L215.8,230.6 L84.2,230.6 L84.2,230.6 L43.5,105.4 L43.5,105.4 L150.0,28.0 Z" fill="none" stroke="#c96c10" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 3"/>
 <path d="M150.0,28.0 L256.5,105.4 L256.5,105.4 L215.8,230.6 L182.9,185.3 L117.1,185.3 L84.2,230.6 L43.5,105.4 L58.5,110.3 L150.0,43.8 Z" fill="none" stroke="#262a36" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M150.0,68.0 L218.5,117.7 L243.2,109.7 L207.6,219.3 L182.9,185.3 L117.1,185.3 L125.3,174.0 L110.1,127.0 L69.7,113.9 L150.0,55.6 Z" fill="none" stroke="#d99f00" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M150.0,60.0 L226.1,115.3 L243.2,109.7 L207.6,219.3 L196.1,203.4 L103.9,203.4 L133.5,162.7 L123.4,131.3 L60.3,110.9 L150.0,45.7 Z" fill="none" stroke="#a03d1d" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<path d="M150.0,68.0 L218.5,117.7 L243.2,109.7 L207.6,219.3 L182.9,185.3 L117.1,185.3 L125.3,174.0 L110.1,127.0 L69.7,113.9 L150.0,55.6 Z" fill="none" stroke="#0b625c" stroke-width="2.4" stroke-linejoin="round"/>
 <circle cx="225.8" cy="35.6" r="11" fill="#262a36"/>
 <text x="225.8" y="40.4" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">1</text>
 <circle cx="272.7" cy="179.9" r="11" fill="#262a36"/>
@@ -2179,11 +2357,11 @@
 </svg>
                     </div>
 <ol class="rubro-list rubro-list-merge chart-mob">
-<li><div class="rubro-head"><span class="rubro-n">1</span><span class="rubro-name">Aceptación</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#a87b00"><i style="background:#Ffbc06"></i>BIM <b>$45 MIL</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$70 MIL</b></span><span class="rubro-chip" style="--c:#0b7f74"><i style="background:#0f9d8f"></i>Banregio <b>$50 MIL</b></span></div></li>
-<li><div class="rubro-head"><span class="rubro-n">2</span><span class="rubro-name">Admin. Anual</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#a87b00"><i style="background:#Ffbc06"></i>BIM <b>$140 MIL</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$160 MIL</b></span><span class="rubro-chip" style="--c:#0b7f74"><i style="background:#0f9d8f"></i>Banregio <b>$140 MIL</b></span></div></li>
-<li><div class="rubro-head"><span class="rubro-n">3</span><span class="rubro-name">Transmisión x Unidad</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#a87b00"><i style="background:#Ffbc06"></i>BIM <b>$2.5 MIL c/u</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$2.5 MIL c/u</b></span><span class="rubro-chip" style="--c:#0b7f74"><i style="background:#0f9d8f"></i>Banregio <b>$5 MIL c/u</b></span></div></li>
-<li><div class="rubro-head"><span class="rubro-n">4</span><span class="rubro-name">Modificaciones</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#a87b00"><i style="background:#Ffbc06"></i>BIM <b>$7.5 MIL</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$20 MIL</b></span><span class="rubro-chip" style="--c:#0b7f74"><i style="background:#0f9d8f"></i>Banregio <b>$20 MIL</b></span></div></li>
-<li><div class="rubro-head"><span class="rubro-n">5</span><span class="rubro-name">Costo Total 3 Años</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#a87b00"><i style="background:#Ffbc06"></i>BIM <b>$667.5 MIL</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$760 MIL</b></span><span class="rubro-chip" style="--c:#0b7f74"><i style="background:#0f9d8f"></i>Banregio <b>$885 MIL</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">1</span><span class="rubro-name">Aceptación</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#0b625c"><i style="background:#0f7c74"></i>BIM <b>$45 MIL</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$70 MIL</b></span><span class="rubro-chip" style="--c:#b85f0c"><i style="background:#f08a24"></i>Banregio <b>$50 MIL</b></span><span class="rubro-chip" style="--c:#a03d1d"><i style="background:#c4502a"></i>Invex <b>$50 MIL</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">2</span><span class="rubro-name">Admin. Anual</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#0b625c"><i style="background:#0f7c74"></i>BIM <b>$140 MIL</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$160 MIL</b></span><span class="rubro-chip" style="--c:#b85f0c"><i style="background:#f08a24"></i>Banregio <b>$140 MIL</b></span><span class="rubro-chip" style="--c:#a03d1d"><i style="background:#c4502a"></i>Invex <b>$140 MIL</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">3</span><span class="rubro-name">Transmisión x Unidad</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#0b625c"><i style="background:#0f7c74"></i>BIM <b>$2.5 MIL c/u</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$2.5 MIL c/u</b></span><span class="rubro-chip" style="--c:#b85f0c"><i style="background:#f08a24"></i>Banregio <b>$5 MIL c/u</b></span><span class="rubro-chip" style="--c:#a03d1d"><i style="background:#c4502a"></i>Invex <b>$3.5 MIL c/u</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">4</span><span class="rubro-name">Modificaciones</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#0b625c"><i style="background:#0f7c74"></i>BIM <b>$7.5 MIL</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$20 MIL</b></span><span class="rubro-chip" style="--c:#b85f0c"><i style="background:#f08a24"></i>Banregio <b>$20 MIL</b></span><span class="rubro-chip" style="--c:#a03d1d"><i style="background:#c4502a"></i>Invex <b>$5 MIL</b></span></div></li>
+<li><div class="rubro-head"><span class="rubro-n">5</span><span class="rubro-name">Costo Total 3 Años</span></div><div class="rubro-chips"><span class="rubro-chip" style="--c:#0b625c"><i style="background:#0f7c74"></i>BIM <b>$667.5 MIL</b></span><span class="rubro-chip" style="--c:#262a36"><i style="background:#262a36"></i>Actinver <b>$760 MIL</b></span><span class="rubro-chip" style="--c:#b85f0c"><i style="background:#f08a24"></i>Banregio <b>$885 MIL</b></span><span class="rubro-chip" style="--c:#a03d1d"><i style="background:#c4502a"></i>Invex <b>$745.5 MIL</b></span></div></li>
 </ol>
                     <div class="radar-note">Cada rubro se mide contra la cotización más cara en ese rubro: el borde es el monto más alto. Entre más cerca del centro, más barata. Las líneas punteadas marcan 25%, 50% y 75% de ese monto.</div>
                 </div>
@@ -2201,7 +2379,7 @@
                     <span class="step-number">02</span>
                     <h3 class="step-title">Negociación de Cláusulas de Control</h3>
                     <p class="step-desc">
-                        Solicitar ajuste en el arancel de transmisión de unidades si se evalúa Banregio ($5,000 vs $2,500 MXN en BIM/Actinver) y acotar el concepto de "actos jurídicos diversos" para evitar cobros recurrentes durante la etapa de permisos y licencias.
+                        Solicitar ajuste en el arancel de transmisión de unidades si se evalúa Banregio ($5,000 vs $2,500 MXN en BIM/Actinver) y acotar el concepto de "actos jurídicos diversos" para evitar cobros recurrentes durante la etapa de permisos y licencias. Si se evalúa Invex, pedir que iguale la transmisión a $2,500 MXN, lo que lo dejaría en $667.5 MIL, empatado con BIM.
                     </p>
                 </article>
                 <article class="roadmap-step">
@@ -2215,20 +2393,20 @@
                     <span class="step-number">04</span>
                     <h3 class="step-title">Dictaminación en Comité y Firma</h3>
                     <p class="step-desc">
-                        Someter el expediente completo a Comité Fiduciario antes del vencimiento de vigencia de la cotización (<strong>20 de diciembre de 2026</strong> para BIM; <strong>23 de enero de 2027</strong> para Actinver) y liquidar honorarios de aceptación y primera anualidad.
+                        Someter el expediente completo a Comité Fiduciario antes del vencimiento de vigencia de la cotización (<strong>18 de diciembre de 2026</strong> para Invex; <strong>20 de diciembre de 2026</strong> para BIM; <strong>23 de enero de 2027</strong> para Actinver) y liquidar honorarios de aceptación y primera anualidad.
                     </p>
                 </article>
             </div>
         </section>
 
-        <!-- APARTADO 07: DOCUMENTOS -->
-        <section id="apartado-07" class="card-presentation">
+        <!-- APARTADO 08: DOCUMENTOS -->
+        <section id="apartado-08" class="card-presentation">
             <div class="card-header">
                 <div class="card-title-group">
                     <span class="title-accent-bar"></span>
                     <h2 class="card-title">Inventario de Documentos Analizados y Requerimientos</h2>
                 </div>
-                <span class="section-tag">APARTADO 07</span>
+                <span class="section-tag">APARTADO 08</span>
             </div>
             <p class="section-intro">
                 Registro de propuestas fiduciarias revisadas y matriz de documentación requerida para la apertura de expediente y dictaminación ante Comité Fiduciario.
@@ -2266,18 +2444,24 @@
                         </tr>
                         <tr>
                             <td><span class="doc-id">DOC-04</span></td>
+                            <td><strong>Cotización Banco INVEX</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Fecha: 3 de diciembre de 2026</span></td>
+                            <td><span class="status-pill">Recibido · Vigente 15d</span></td>
+                            <td>Fideicomiso de Administración y Desarrollo Inmobiliario con reversión de unidades privativas. Aranceles por acto más bajos; transmisión de $3,500 MXN por unidad; honorarios actualizados por UDI; sujeta a Comité Fiduciario.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="doc-id">DOC-05</span></td>
                             <td><strong>Expediente Fideicomitente A (Persona Física Aportante)</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Formatos KYC, FATCA, Beneficiario Controlador y Aviso de Privacidad</span></td>
                             <td><span class="status-pill">Por Integrar</span></td>
                             <td>Requiere INE/Pasaporte vigente, Constancia de Situación Fiscal (&lt;3 meses), FIEL, comprobante de domicilio (&lt;3 meses), acta de matrimonio e ID de cónyuge (en su caso).</td>
                         </tr>
                         <tr>
-                            <td><span class="doc-id">DOC-05</span></td>
+                            <td><span class="doc-id">DOC-06</span></td>
                             <td><strong>Expediente Fideicomitente B (Persona Moral Desarrolladora)</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Acta constitutiva, estructura accionaria, poderes y KYC/FATCA</span></td>
                             <td><span class="status-pill">Por Integrar</span></td>
                             <td>Requiere testimonios inscritos en RPP, identificación y actas de matrimonio de accionistas con participación &gt;15%, CSF (&lt;3 meses) y expedientes de Representantes Legales.</td>
                         </tr>
                         <tr>
-                            <td><span class="doc-id">DOC-06</span></td>
+                            <td><span class="doc-id">DOC-07</span></td>
                             <td><strong>Documentación Patrimonial del Predio Rústico (7 Has.)</strong><br><span style="color:var(--text-slate); font-size:0.82rem;">Ubicación: Municipio de Tizapán El Alto, Jalisco</span></td>
                             <td><span class="status-pill">Por Integrar</span></td>
                             <td>Escritura pública inscrita en RPP, Certificado de Libertad de Gravamen vigente (o anuencia expresa del acreedor hipotecario), boletas de predial y factibilidades en trámite.</td>
